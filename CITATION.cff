@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "The K\\\"ahler–Shannon phase transition for $\\log(xy)=\\log x+\\log y$: algebraic-number rigidity and field-derivation decomposition without regularity"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/kahler-shannon-logarithm"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.24911639"
+keywords:
+  - "Cauchy logarithmic functional equation"
+  - "Gibbs–Shannon coboundary"
+  - "field derivation"
+  - "K\\\"ahler differential"
+  - "algebraic number rigidity"
+  - "Hamel basis"
+preferred-citation:
+  type: generic
+  title: "The K\\\"ahler–Shannon phase transition for $\\log(xy)=\\log x+\\log y$: algebraic-number rigidity and field-derivation decomposition without regularity"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  doi: "10.5281/zenodo.24911639"
