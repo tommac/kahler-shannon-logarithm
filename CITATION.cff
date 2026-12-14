@@ -1,28 +1,28 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "Uniform subfield-cone K\\\"ahler–Shannon decomposition and algebraic-number rigidity for $\\log(xy)=\\log x+\\log y$ without regularity"
-version: "2.0.0"
+title: "Uniform subfield-cone K\\\"ahler–Shannon decomposition and algebraic-number rigidity for $\\log(xy)=\\log x+\\log y$ under bounded Gibbs defect"
+version: "3.0.0"
 repository-code: "https://github.com/tommac/kahler-shannon-logarithm"
 license: CC-BY-4.0
 authors:
   - family-names: "Maciejewski"
     given-names: "Tom"
     orcid: "https://orcid.org/0009-0004-5702-5302"
-doi: "10.5281/zenodo.25180785"
+doi: "10.5281/zenodo.25206451"
 keywords:
   - "Cauchy logarithmic functional equation"
   - "Gibbs–Shannon coboundary"
   - "field derivation"
   - "K\\\"ahler differential"
-  - "algebraic number rigidity"
-  - "Hamel basis"
+  - "algebraic-number rigidity"
+  - "near-derivation"
 preferred-citation:
   type: generic
-  title: "Uniform subfield-cone K\\\"ahler–Shannon decomposition and algebraic-number rigidity for $\\log(xy)=\\log x+\\log y$ without regularity"
+  title: "Uniform subfield-cone K\\\"ahler–Shannon decomposition and algebraic-number rigidity for $\\log(xy)=\\log x+\\log y$ under bounded Gibbs defect"
   authors:
     - family-names: "Maciejewski"
       given-names: "Tom"
       orcid: "https://orcid.org/0009-0004-5702-5302"
   year: 2026
   notes: "Preprint"
-  doi: "10.5281/zenodo.25180785"
+  doi: "10.5281/zenodo.25206451"
