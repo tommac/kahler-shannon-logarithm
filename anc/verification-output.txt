@@ -1,6 +1,6 @@
 $ python3 anc/verify.py
-[PASS] 1. Positive 1-homogeneity, binary entropy bound, and Daroczy-Maksa defect verified.
-[PASS] 2. Dyadic top-bit peeling bound |d(m)| < 2*K*m verified for m < 10,000.
-[PASS] 3. Balanced binary-tree contraction, Grothendieck extension, and Q-bar vanishing verified.
-[PASS] 4. Discrete integer-dilation observable and all 3 counterexamples verified.
+[PASS] 1. Symbolic 1-homogeneity and Daroczy-Maksa second-order lift identities verified over Q.
+[PASS] 2. Finite dyadic peeling check (m < 10,000, including K = 0; max ratio = 1.998291 < 2) verified.
+[PASS] 3. Binary-tree contraction (m <= 6), symbolic 8-var Grothendieck identity, and Q-bar checks verified.
+[PASS] 4. Symbolic dilation, Q[x,y] positivity for 1/(x+1), exact Q(pi) field derivation, and v_3 verified.
 ALL CHECKS PASSED.

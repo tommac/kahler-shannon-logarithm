@@ -1,7 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.2in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -14,8 +14,9 @@
 
 \newcommand{\code}[1]{{\ttfamily\let\codeus\_\def\_{\codeus\allowbreak}#1}}
 \emergencystretch=1.5em
+\raggedbottom
 
-\title[The K\"ahler--Shannon phase transition for the logarithm]{The K\"ahler--Shannon phase transition for $\log(xy)=\log x+\log y$: algebraic-number rigidity and field-derivation decomposition without regularity}
+\title[Uniform subfield-cone K\"ahler--Shannon decomposition for the logarithm]{Uniform subfield-cone K\"ahler--Shannon decomposition and algebraic-number rigidity for $\log(xy)=\log x+\log y$ without regularity}
 \author{Tom Maciejewski}
 \address{Independent researcher, New Jersey, USA}
 \email{tommaciejewski4@gmail.com}
@@ -25,7 +26,7 @@
 \begin{document}
 
 \begin{abstract}
-Without regularity assumptions, Cauchy's logarithmic equation $f(xy) = f(x) + f(y)$ on $(0,\infty)$ admits $2^{|\mathbb{R}|}$ pathological Hamel solutions, whereas classical regularity conditions (continuity, monotonicity, measurability, or one-sided boundedness on a set of positive Lebesgue measure) collapse the solution space in a single jump to $\{c\ln x : c \in \mathbb{R}\}$. We establish an exact intermediate phase transition governed by the Gibbs--Shannon coboundary $\mathcal{G}_f(x,y) = (x+y)f(x+y) - xf(x) - yf(y)$. With no continuity, monotonicity, measurability, or local boundedness assumed on $f : (0,\infty) \to \mathbb{R}$, we prove in $\mathrm{ZF}$, via dyadic top-bit peeling on $\mathbb{Z}_{>0}$ and balanced binary-tree summation of $(x+y)^{2^m}$, that $f(xy) = f(x) + f(y)$ and $|\mathcal{G}_f(x,y)| \le M(x+y)$ hold for all $x, y > 0$ if and only if $f(x) = c\ln x + d(x)/x$ for a unique constant $c = f(2)/\ln 2$ and a unique additive field derivation $d : \mathbb{R} \to \mathbb{R}$. Because nontrivial derivations exist in $\mathrm{ZFC}$ and give $f$ a dense graph in $(0,\infty)\times\mathbb{R}$, Darboux--Ostrowski theorems cannot apply; nevertheless, every $\mathbb{Q}$-derivation vanishes on $\overline{\mathbb{Q}}$, so these two purely algebraic-growth axioms unconditionally force $f(\alpha) = c\ln\alpha$ for every positive real algebraic number $\alpha$. Finally, we show that the integer-dilation observable $L_f(x)$, defined as the limit of $nx(f(nx+1)-f(nx))$ as $n\to\infty$, exists everywhere and equals $c - d(x)/x$, isolating $f(x) = c\ln x$ on all of $(0,\infty)$ if and only if $L_f(x) = L_f(1)$, with explicit sharpness counterexamples for every hypothesis.
+Without regularity assumptions, Cauchy's logarithmic equation $f(xy) = f(x) + f(y)$ on $(0,\infty)$ admits $2^{|\mathbb{R}|}$ discontinuous Hamel solutions, whereas classical regularity hypotheses collapse the solution space directly to $\{c\ln x : c \in \mathbb{R}\}$. Working uniformly on the positive cone $D = F \cap (0,\infty)$ of an arbitrary subfield $F \subseteq \mathbb{R}$, we study the intermediate regime governed by the Gibbs--Shannon coboundary $\mathcal{G}_f(x,y) = (x+y)f(x+y) - xf(x) - yf(y)$. Assuming no continuity, monotonicity, measurability, or local boundedness on $f : D \to \mathbb{R}$, we prove in $\mathrm{ZF}$---via dyadic top-bit peeling on $\mathbb{Z}_{>0}$ and balanced binary-tree summation of $(x+y)^{2^m}$, without extending $f$ to $\mathbb{R}$ or invoking additive-number-theoretic distribution theorems---that $f(xy) = f(x) + f(y)$ for all $x,y \in D$ and $|\mathcal{G}_f(x,y)| \le M(x+y)$ for some $M \ge 0$ and all $x,y \in D$ hold if and only if $f(x) = c\ln x + d(x)/x$ for a unique constant $c = f(2)/\ln 2 \in [-M/\ln 2, M/\ln 2]$ and a unique additive field derivation $d : F \to \mathbb{R}$. While on $F = \mathbb{R}$ this decomposition also follows from Diderrich's bounded-cocycle theorem by a short kernel calculation (and admits dense-graph solutions in $\mathrm{ZFC}$), the direct subfield proof applies to proper subfields $F \subsetneq \mathbb{R}$ and unconditionally forces $f(\alpha) = c\ln\alpha$ on every real algebraic cone $D \subseteq \overline{\mathbb{Q}} \cap (0,\infty)$. On $(0,\infty)$, the discrete limit $L_f(x) = \lim_{n\to\infty} nx(f(nx+1)-f(nx)) = c - d(x)/x$ isolates $f(x) = c\ln x$ via $L_f(x) = L_f(1)$, while a second-order derivation lift $c\ln x + d(d(x))/x - d(x)^2/x^2$ shows one-sided nonnegativity $\mathcal{G}_f \ge 0$ cannot replace two-sided linear boundedness.
 \end{abstract}
 
 \maketitle
@@ -34,358 +35,290 @@ Without regularity assumptions, Cauchy's logarithmic equation $f(xy) = f(x) + f(
 
 Napier's logarithmic law
 \begin{equation}\label{eq:log-law}
-  f(xy) = f(x) + f(y) \qquad (x, y > 0)
+  f(xy) = f(x) + f(y) \qquad (x, y \in D)
 \end{equation}
-converts multiplication on the positive real ray $(0,\infty)$ into addition on $\mathbb{R}$. Under the exponential substitution $x = e^u$, equation~\eqref{eq:log-law} is conjugate to Cauchy's additive equation $A(u+v) = A(u) + A(v)$ on $\mathbb{R}$. In classical functional equation theory~\cite{Aczel,Kuczma,SahooKannappan}, the solution space of~\eqref{eq:log-law} exhibits an abrupt dichotomy:
+converts multiplication on the positive cone $D := F \cap (0,\infty)$ of a subfield $F \subseteq \mathbb{R}$ into addition in $\mathbb{R}$. When $F = \mathbb{R}$ ($D = (0,\infty)$), the substitution $x = e^u$ conjugates~\eqref{eq:log-law} to Cauchy's additive equation $A(u + v) = A(u) + A(v)$ on $\mathbb{R}$, whose classical regularity theory~\cite{Aczel,Kuczma,SahooKannappan} exhibits a familiar dichotomy:
 \begin{itemize}
-  \item With \emph{no} regularity hypotheses on $f : (0,\infty) \to \mathbb{R}$, choosing a Hamel basis of $\mathbb{R}$ as a vector space over $\mathbb{Q}$ in $\mathrm{ZFC}$ produces $2^{|\mathbb{R}|}$ discontinuous solutions $f(x) = A(\ln x)$~\cite{Hamel}. Every discontinuous solution has a graph that is dense in the half-plane $(0,\infty) \times \mathbb{R}$.
-  \item Under \emph{any} standard analytic or order-theoretic regularity condition---continuity at a single point, monotonicity on an interval, Lebesgue or Baire measurability, or one-sided boundedness on a set of positive Lebesgue measure (Darboux~\cite{Darboux}, Ostrowski~\cite{Ostrowski})---all $2^{|\mathbb{R}|}$ pathological solutions vanish at once, leaving only the scalar multiples $\{c\ln x : c \in \mathbb{R}\}$.
+  \item With \emph{no} regularity hypotheses on $f : (0,\infty) \to \mathbb{R}$, a Hamel basis of $\mathbb{R}$ over $\mathbb{Q}$ in $\mathrm{ZFC}$ produces $2^{|\mathbb{R}|}$ discontinuous solutions $f(x) = A(\ln x)$~\cite{Hamel} with dense graphs in $(0,\infty) \times \mathbb{R}$.
+  \item Under \emph{any} standard topological, order, or measure-theoretic regularity hypothesis---continuity at a point, monotonicity on an interval, Lebesgue or Baire measurability, or one-sided boundedness on a set of positive Lebesgue measure (Darboux~\cite{Darboux}, Ostrowski~\cite{Ostrowski})---all non-continuous solutions disappear at once, leaving $\{c\ln x : c \in \mathbb{R}\}$.
 \end{itemize}
 
-The purpose of this paper is to uncover an exact intermediate phase between full Hamel pathology and $\{c\ln x\}$, obtained without imposing any topological, order-monotonicity, measurability, or local-boundedness hypothesis on $f$. The governing object comes from reading~\eqref{eq:log-law} against the additive structure of $(0,\infty)$. Specifically, if $f$ satisfies~\eqref{eq:log-law}, then the weighted function $g(z) := z f(z)$ satisfies the multiplicative Leibniz rule
+In this paper we study what happens when topological and measure-theoretic regularity on $f$ is replaced by an algebraic-growth bound on the interaction between~\eqref{eq:log-law} and addition on $D = F \cap (0,\infty)$. If $f : D \to \mathbb{R}$ satisfies~\eqref{eq:log-law}, then $g(z) := z f(z)$ obeys the multiplicative Leibniz rule
 \[
-  g(xy) = xy\bigl(f(x) + f(y)\bigr) = x\,g(y) + y\,g(x).
+  g(xy) = xy\bigl(f(x) + f(y)\bigr) = x\,g(y) + y\,g(x) \qquad (x, y \in D).
 \]
-Measuring the failure of $g$ to be additive yields the \emph{Gibbs--Shannon coboundary}
+Measuring the additive defect of $g$ defines the \emph{Gibbs--Shannon coboundary}
 \begin{equation}\label{eq:gibbs-def}
-  \mathcal{G}_f(x, y) := (x + y)f(x + y) - x f(x) - y f(y) \qquad (x, y > 0).
+  \mathcal{G}_f(x, y) := (x + y)f(x + y) - x f(x) - y f(y) \qquad (x, y \in D).
 \end{equation}
-When $f(x) = \ln x$, the normalized quantity $-\mathcal{G}_{\ln}(x,y)/(x+y)$ is C.~E. Shannon's binary entropy~\cite{Shannon,AczelDaroczy} evaluated at the weights $\bigl(\frac{x}{x+y}, \frac{y}{x+y}\bigr)$, and satisfies $0 < \mathcal{G}_{\ln}(x,y) \le (\ln 2)(x+y)$ for all $x,y > 0$. Asking whether linear boundedness $|\mathcal{G}_f(x,y)| \le M(x+y)$ forces a solution of~\eqref{eq:log-law} to be a multiple of $\ln x$ leads directly to field derivations---the algebraic counterparts of K\"ahler differentials $\Omega^1_{\mathbb{R}/\mathbb{Q}}$.
-
-Recall that for any subfield $F \subseteq \mathbb{R}$, an \emph{additive field derivation} on $F$ is a map $d : F \to \mathbb{R}$ satisfying
+When $f(x) = \ln x$, the normalized quantity $+\mathcal{G}_{\ln}(x, y)/(x + y) = -\frac{x}{x+y}\ln\frac{x}{x+y} - \frac{y}{x+y}\ln\frac{y}{x+y}$ is C.~E. Shannon's binary entropy in nats~\cite{Shannon,AczelDaroczy} at the weights $\bigl(\frac{x}{x+y}, \frac{y}{x+y}\bigr)$, satisfying $0 < \mathcal{G}_{\ln}(x, y) \le (\ln 2)(x + y)$ for all $x, y > 0$. Recall that for any subfield $F \subseteq \mathbb{R}$, an \emph{additive field derivation} is a map $d : F \to \mathbb{R}$ satisfying
 \begin{equation}\label{eq:derivation-def}
-  d(u + v) = d(u) + d(v) \qquad \text{and} \qquad d(uv) = u\,d(v) + v\,d(u) \qquad \forall u, v \in F.
+  d(u + v) = d(u) + d(v) \qquad \text{and} \qquad d(uv) = u\,d(v) + v\,d(u) \qquad \forall\, u, v \in F.
 \end{equation}
 
-\begin{theorem}[Exact K\"ahler--Shannon decomposition without regularity]\label{thm:main}
-Let $f : (0,\infty) \to \mathbb{R}$ be an arbitrary function, with no continuity, monotonicity, measurability, or local-boundedness hypotheses assumed. Then $f$ satisfies
+Our primary result gives an elementary choice-free ($\mathrm{ZF}$) proof of the exact K\"ahler--Shannon decomposition uniformly across the positive cone $D = F \cap (0,\infty)$ of \emph{every} subfield $F \subseteq \mathbb{R}$.
+
+\begin{theorem}[Uniform $\mathrm{ZF}$ subfield-cone K\"ahler--Shannon decomposition]\label{thm:subfield}
+Let $F \subseteq \mathbb{R}$ be an arbitrary subfield, put $D := F \cap (0,\infty)$, and let $f : D \to \mathbb{R}$ be an arbitrary function (with no continuity, monotonicity, measurability, or local-boundedness hypotheses assumed). Then $f$ satisfies
 \begin{enumerate}
-  \item[\textup{(H1)}] \emph{Multiplicative-to-additive law:} $f(xy) = f(x) + f(y)$ for all $x, y > 0$, and
+  \item[\textup{(H1)}] \emph{Multiplicative-to-additive law:} $f(xy) = f(x) + f(y)$ for all $x, y \in D$, and
   \item[\textup{(H2)}] \emph{Linearly bounded Gibbs defect:} there exists a constant $M \ge 0$ such that
   \[
-    |\mathcal{G}_f(x, y)| = \bigl|(x + y)f(x + y) - x f(x) - y f(y)\bigr| \le M(x + y) \qquad \forall x, y > 0,
+    |\mathcal{G}_f(x, y)| = \bigl|(x + y)f(x + y) - x f(x) - y f(y)\bigr| \le M(x + y) \qquad \forall\, x, y \in D,
   \]
 \end{enumerate}
-if and only if there exist a unique real constant $c$ and a unique additive field derivation $d : \mathbb{R} \to \mathbb{R}$ such that
+if and only if there exist a unique real constant $c$ and a unique additive field derivation $d : F \to \mathbb{R}$ such that
 \begin{equation}\label{eq:kahler-decomp}
-  f(x) = c\ln x + \frac{d(x)}{x} \qquad \forall x > 0.
+  f(x) = c\ln x + \frac{d(x)}{x} \qquad \forall\, x \in D.
 \end{equation}
-Moreover, $c = f(2)/\ln 2$ satisfies $|c| \le M/\ln 2$, and the sharp normalized coboundary norm is $\sup_{x,y>0} |\mathcal{G}_f(x,y)|/(x+y) = |c|\ln 2$, attained along the diagonal $x = y$.
+Moreover, $c = f(2)/\ln 2$, the sharp normalized coboundary norm is $\sup_{x,y\in D}|\mathcal{G}_f(x,y)|/(x+y) = |c|\ln 2$ (attained along $x = y$), and for any given bound $M \ge 0$ witnessing~\textup{(H2)} one has $|c| \le M/\ln 2$.
 \end{theorem}
 
-Theorem~\ref{thm:main} is proved entirely in $\mathrm{ZF}$ (Zermelo--Fraenkel set theory without the Axiom of Choice) and uses no external theorems from functional equations or number theory. Crucially, the decomposition~\eqref{eq:kahler-decomp} cannot be obtained by reducing~(H1)--(H2) to Darboux's or Ostrowski's theorem: in $\mathrm{ZFC}$ there exist $2^{|\mathbb{R}|}$ nonzero additive field derivations $d : \mathbb{R} \to \mathbb{R}$, and for every nonzero $d$ the function $f(x) = c\ln x + d(x)/x$ satisfies~(H1) and~(H2) while having a \emph{dense graph} in $(0,\infty) \times \mathbb{R}$ (Proposition~\ref{prop:sharpness}(3)). Thus solutions of~(H1)--(H2) need not be measurable or locally bounded on any interval.
+Specializing Theorem~\ref{thm:subfield} to $F = \mathbb{R}$ and to algebraic subfields $F \subseteq \overline{\mathbb{Q}} \cap \mathbb{R}$ yields two contrasting corollaries.
 
-Despite this wild transcendental behavior on $\mathbb{R}$, our proof works verbatim on the positive cone $D = F \cap (0,\infty)$ of \emph{any} subfield $F \subseteq \mathbb{R}$, where it yields unconditional rigidity over all real algebraic numbers $\overline{\mathbb{Q}}^+ := \overline{\mathbb{Q}} \cap (0,\infty)$.
-
-\begin{theorem}[Subfield-cone decomposition]\label{thm:subfield}
-Let $F \subseteq \mathbb{R}$ be a subfield and put $D := F \cap (0,\infty)$. An arbitrary function $f : D \to \mathbb{R}$ satisfies $f(xy) = f(x) + f(y)$ and $|\mathcal{G}_f(x,y)| \le M(x+y)$ for all $x, y \in D$ if and only if there exist a unique constant $c \in [-M/\ln 2,\, M/\ln 2]$ and a unique additive field derivation $d : F \to \mathbb{R}$ such that $f(x) = c\ln x + d(x)/x$ for all $x \in D$.
-\end{theorem}
-
-\begin{corollary}[Unconditional algebraic-number rigidity]\label{cor:algebraic}
-Let $F \subseteq \overline{\mathbb{Q}} \cap \mathbb{R}$ be any real algebraic subfield (in particular, $F = \mathbb{Q}$ or $F = \overline{\mathbb{Q}} \cap \mathbb{R}$), and put $D := F \cap (0,\infty)$. A function $f : D \to \mathbb{R}$ (with no regularity assumptions) satisfies $f(xy) = f(x) + f(y)$ and $|\mathcal{G}_f(x,y)| \le M(x+y)$ for all $x, y \in D$ if and only if
-\[
-  f(\alpha) = c\ln\alpha \qquad \forall \alpha \in D,
-\]
-where $c = f(2)/\ln 2 \in [-M/\ln 2,\, M/\ln 2]$.
+\begin{corollary}[Real-ray decomposition]\label{cor:main}
+An arbitrary function $f : (0,\infty) \to \mathbb{R}$ satisfies~\textup{(H1)} and~\textup{(H2)} on $D = (0,\infty)$ (for some $M \ge 0$) if and only if $f(x) = c\ln x + d(x)/x$ for a unique constant $c = f(2)/\ln 2 \in [-M/\ln 2, M/\ln 2]$ and a unique additive field derivation $d : \mathbb{R} \to \mathbb{R}$.
 \end{corollary}
 
-In particular, even when $f$ is defined on all of $(0,\infty)$ and carries a nontrivial K\"ahler derivation component $d(x)/x$ on transcendental inputs, Corollary~\ref{cor:algebraic} guarantees that $f(\alpha) = c\ln\alpha$ holds \emph{unconditionally} at every positive real algebraic number $\alpha \in \overline{\mathbb{Q}}^+$---for instance at $\alpha = 3$, $\sqrt{2}$, or $\frac{1+\sqrt{5}}{2}$.
+\begin{corollary}[Unconditional algebraic-number rigidity]\label{cor:algebraic}
+Let $F \subseteq \overline{\mathbb{Q}} \cap \mathbb{R}$ be any real algebraic subfield (in particular, $F = \mathbb{Q}$ or $F = \overline{\mathbb{Q}} \cap \mathbb{R}$), and put $D := F \cap (0,\infty)$. An arbitrary function $f : D \to \mathbb{R}$ satisfies~\textup{(H1)} and~\textup{(H2)} on $D$ (for some $M \ge 0$) if and only if
+\[
+  f(\alpha) = c\ln\alpha \qquad \forall\, \alpha \in D,
+\]
+where $c = f(2)/\ln 2 \in [-M/\ln 2, M/\ln 2]$. In particular, every global solution $f : (0,\infty) \to \mathbb{R}$ of~\textup{(H1)}--\textup{(H2)} satisfies $f(\alpha) = c\ln\alpha$ unconditionally for every $\alpha \in \overline{\mathbb{Q}} \cap (0,\infty)$.
+\end{corollary}
 
-To pass from $\overline{\mathbb{Q}}^+$ to all of $(0,\infty)$, we show that a discrete integer-dilation limit automatically exists for every solution of~(H1)--(H2) and explicitly separates $c$ from $d(x)/x$.
+In $\mathrm{ZFC}$ there exist $2^{|\mathbb{R}|}$ nonzero derivations $d : \mathbb{R} \to \mathbb{R}$, and for every nonzero $d$ the solution $f(x) = c\ln x + d(x)/x$ has a dense graph in $(0,\infty) \times \mathbb{R}$ (Proposition~\ref{prop:sharpness}(3)), so Darboux--Ostrowski local-boundedness theorems do not apply. On $(0,\infty)$, an explicit discrete integer-dilation limit separates $c$ from $d(x)/x$.
 
-\begin{theorem}[Discrete dilation observable and full characterization on $(0,\infty)$]\label{thm:dilation}
-Let $f : (0,\infty) \to \mathbb{R}$ satisfy~\textup{(H1)} and~\textup{(H2)}. Then for every $x > 0$, the discrete limit along positive integers $n \in \mathbb{Z}_{>0}$,
+\begin{theorem}[Discrete integer-dilation observable on $(0,\infty)$]\label{thm:dilation}
+Let $f : (0,\infty) \to \mathbb{R}$ satisfy~\textup{(H1)} and~\textup{(H2)}. Then for every $x > 0$, the discrete limit along $n \in \mathbb{Z}_{>0}$,
 \begin{equation}\label{eq:Lf-formula}
   L_f(x) := \lim_{n \to \infty,\; n \in \mathbb{Z}_{>0}} n x \bigl(f(nx + 1) - f(nx)\bigr) = c - \frac{d(x)}{x},
 \end{equation}
-exists in $\mathbb{R}$, where $(c, d)$ is the unique pair from Theorem~\ref{thm:main}. Consequently, an arbitrary function $f : (0,\infty) \to \mathbb{R}$ satisfies~\textup{(H1)}, \textup{(H2)}, and
+exists in $\mathbb{R}$, where $(c, d)$ is the unique pair from Corollary~\ref{cor:main}. Consequently, $f : (0,\infty) \to \mathbb{R}$ satisfies~\textup{(H1)}, \textup{(H2)} (with bound $M \ge 0$), and
 \begin{enumerate}
-  \item[\textup{(H3)}] \emph{Dilation shift invariance:} $\lim_{n\to\infty} nx(f(nx+1)-f(nx))$ exists and equals a constant independent of $x > 0$ (equivalently, $L_f(x) = L_f(1)$ for all $x > 0$),
+  \item[\textup{(H3)}] \emph{Dilation constancy:} $\lim_{n\to\infty} nx(f(nx+1)-f(nx))$ exists and is independent of $x > 0$ (equivalently, $L_f(x) = L_f(1)$ for all $x > 0$),
 \end{enumerate}
-if and only if $f(x) = c\ln x$ for all $x \in (0,\infty)$, with $|c| \le M/\ln 2$.
+if and only if $f(x) = c\ln x$ for all $x > 0$ with $|c| \le M/\ln 2$.
 \end{theorem}
 
-Finally, we show that every hypothesis in Theorems~\ref{thm:main}--\ref{thm:dilation} is irredundant, and that the linear scaling exponent $1$ in $|\mathcal{G}_f(x,y)| \le M(x+y)$ is the unique critical exponent at which nonconstant logarithms survive.
+Our final proposition records theorem-specific hypothesis sharpness---including an explicit second-order derivation lift inspired by Dar\'oczy and Maksa~\cite{DaroczyMaksa} showing that one-sided nonnegativity $\mathcal{G}_f \ge 0$ cannot replace two-sided linear boundedness in~(H2)---and the effect of non-linear scaling exponents $\beta \neq 1$.
 
-\begin{proposition}[Sharpness and critical-exponent dichotomy]\label{prop:sharpness}
+\begin{proposition}[Theorem-specific sharpness, critical exponent, and one-sided nonnegativity]\label{prop:sharpness}
 \leavevmode
 \begin{enumerate}
-  \item \emph{Dropping~\textup{(H1)} while keeping~\textup{(H2)}, \textup{(H3)}, and $C^\infty$ smoothness:} $f(x) := (x+1)^{-1}$ satisfies $|\mathcal{G}_f(x,y)| \le (x+y)$ for all $x,y > 0$ and $L_f(x) = 0 = L_f(1)$ for all $x > 0$, yet $f(xy) \neq f(x) + f(y)$.
-  \item \emph{Dropping~\textup{(H2)} on $\mathbb{Q}^+$ or $(0,\infty)$ while keeping~\textup{(H1)}:} The $3$-adic valuation $v_3 : \mathbb{Q}^+ \to \mathbb{Z}$, $v_3(3^k a/b) = k$ ($\gcd(ab, 3) = 1$), extends in $\mathrm{ZFC}$ to a solution $f : (0,\infty) \to \mathbb{R}$ of~\textup{(H1)} with $f(2) = 0$ and $f(3) = 1 \neq 0$, violating Corollary~\ref{cor:algebraic} already on $\{2, 3\}$ and having $\sup_{m,n\in\mathbb{Z}_{>0}} |\mathcal{G}_f(m,n)|/(m+n) = \infty$.
-  \item \emph{Dropping~\textup{(H3)} on $(0,\infty)$ while keeping~\textup{(H1)} and~\textup{(H2)}:} In $\mathrm{ZFC}$ there exists an additive field derivation $d : \mathbb{R} \to \mathbb{R}$ with $d(\pi) = 1$. The function $f(x) := \ln x + d(x)/x$ satisfies~\textup{(H1)} and~\textup{(H2)} with sharp constant $M = \ln 2$ and agrees with $\ln x$ on all of $\overline{\mathbb{Q}}^+$, yet $f(\pi) = \ln\pi + \pi^{-1} \neq \ln\pi$, $L_f(\pi) = 1 - \pi^{-1} \neq 1 = L_f(1)$, and the graph $\{(x, f(x)) : x > 0\}$ is dense in $(0,\infty) \times \mathbb{R}$.
-  \item \emph{Criticality of the linear exponent $\beta = 1$ in~\textup{(H2)}:} If $F \subseteq \mathbb{R}$ is a subfield, $D = F \cap (0,\infty)$, and $f : D \to \mathbb{R}$ satisfies~\textup{(H1)} together with $|\mathcal{G}_f(x,y)| \le M(x+y)^\beta$ for all $x,y \in D$ for some exponent $\beta \neq 1$, then $\mathcal{G}_f \equiv 0$, forcing $c = 0$ and $f(x) = d(x)/x$ (and hence $f \equiv 0$ whenever $F \subseteq \overline{\mathbb{Q}} \cap \mathbb{R}$).
+  \item \emph{Necessity of~\textup{(H1)} in Theorem~\ref{thm:subfield} and Theorem~\ref{thm:dilation}:} The $C^\infty$ function $f(x) := (x + 1)^{-1}$ on $(0,\infty)$ satisfies $\mathcal{G}_f(x,y) = -\frac{xy(x+y+2)}{(x+1)(y+1)(x+y+1)}$, whence $|\mathcal{G}_f(x,y)| < x + y$ (so~\textup{(H2)} holds with $M = 1$) and $L_f(x) = 0 = L_f(1)$ (so~\textup{(H3)} holds), yet $f(1\cdot 1) = \frac{1}{2} \neq 1 = f(1) + f(1)$.
+  \item \emph{Necessity of~\textup{(H2)} in Theorem~\ref{thm:subfield} and Corollary~\ref{cor:algebraic}:} The $3$-adic valuation $v_3 : \mathbb{Q}^+ \to \mathbb{Z}$, $v_3(3^k a/b) = k$ ($\gcd(ab, 3) = 1$), satisfies~\textup{(H1)} on $\mathbb{Q}^+$ (and extends in $\mathrm{ZFC}$ to a solution $f : (0,\infty) \to \mathbb{R}$ of~\textup{(H1)}) with $f(2) = 0$ and $f(3) = 1 \neq 0$, violating Corollary~\ref{cor:algebraic} on $\mathbb{Q}^+$ while $\mathcal{G}_f(3^k - 1, 1)/3^k = k \to \infty$. (Note that $v_3$ also fails~\textup{(H3)} at $x = 1$, since $(3^k - 1)(f(3^k) - f(3^k - 1)) = (3^k - 1)k \to \infty$, so it tests~\textup{(H2)} in Theorem~\ref{thm:subfield} rather than in the triple~\textup{(H1)}--\textup{(H3)}.)
+  \item \emph{Necessity of~\textup{(H3)} in Theorem~\ref{thm:dilation}:} In $\mathrm{ZFC}$ there exists an additive field derivation $d : \mathbb{R} \to \mathbb{R}$ with $d(\pi) = 1$. Then $f(x) := \ln x + d(x)/x$ satisfies~\textup{(H1)} and~\textup{(H2)} with $M = \ln 2$ and agrees with $\ln x$ on $\overline{\mathbb{Q}} \cap (0,\infty)$, yet $f(\pi) = \ln\pi + \pi^{-1} \neq \ln\pi$, $L_f(\pi) = 1 - \pi^{-1} \neq 1 = L_f(1)$, and $\{(x, f(x)) : x > 0\}$ is dense in $(0,\infty) \times \mathbb{R}$.
+  \item \emph{Elimination of the logarithmic component for $\beta \neq 1$:} If $F \subseteq \mathbb{R}$ is a subfield, $D = F \cap (0,\infty)$, and $f : D \to \mathbb{R}$ satisfies~\textup{(H1)} and $|\mathcal{G}_f(x,y)| \le M(x+y)^\beta$ for all $x, y \in D$ with $\beta \neq 1$, then $\mathcal{G}_f \equiv 0$, forcing $c = 0$ and $f(x) = d(x)/x$ for a unique derivation $d : F \to \mathbb{R}$ (note that any derivation term $d(x)/x$ satisfies $\mathcal{G}_{d/x} \equiv 0$, so $d(x)/x$ survives for every $\beta \in \mathbb{R}$ when $F$ admits nonzero derivations, while $f \equiv 0$ whenever $F \subseteq \overline{\mathbb{Q}} \cap \mathbb{R}$).
+  \item \emph{Insufficiency of one-sided nonnegativity $\mathcal{G}_f \ge 0$ (Dar\'oczy--Maksa second-order lift):} Let $d : \mathbb{R} \to \mathbb{R}$ be any nonzero additive field derivation (in $\mathrm{ZFC}$), and for $c \ge 0$ define
+  \begin{equation}\label{eq:f-DM}
+    f_{\mathrm{DM}}(x) := c\ln x + \frac{d\bigl(d(x)\bigr)}{x} - \frac{d(x)^2}{x^2} \qquad (x > 0).
+  \end{equation}
+  Then $f_{\mathrm{DM}}$ satisfies~\textup{(H1)} identically on $(0,\infty)$ and has nonnegative coboundary
+  \[
+    \mathcal{G}_{f_{\mathrm{DM}}}(x, y)
+    = c\,\mathcal{G}_{\ln}(x, y) + \frac{\bigl(y\,d(x) - x\,d(y)\bigr)^2}{x y (x + y)} \;\ge\; 0
+    \qquad \forall\, x, y > 0
+  \]
+  (reducing on $x = t \in (0, 1)$, $y = 1 - t$ to $c\,\mathcal{G}_{\ln}(t, 1 - t) + \frac{d(t)^2}{t(1-t)}$~\cite{DaroczyMaksa}), yet $\sup_{t\in(0,1)} \mathcal{G}_{f_{\mathrm{DM}}}(t, 1 - t) = +\infty$ and $f_{\mathrm{DM}}$ is not of the first-order form $c\ln x + \tilde{d}(x)/x$.
 \end{enumerate}
 \end{proposition}
 
-\subsection*{Relation to prior work and non-circularity}
-Three classical strands border our results without containing them:
+\subsection*{Relation to bounded information cocycles and additive arithmetic functions}
+Let us place Theorem~\ref{thm:subfield} and Corollary~\ref{cor:main} precisely relative to classical information theory~\cite{AczelDaroczy,DaroczyKatai,Diderrich,DaroczyMaksa} and number theory~\cite{Erdos}:
 \begin{enumerate}
-  \item \emph{Regularity theory for Cauchy's equation.} The theorems of Darboux~\cite{Darboux}, Ostrowski~\cite{Ostrowski}, Fr\'echet, and Banach (surveyed in Acz\'el~\cite{Aczel} and Kuczma~\cite{Kuczma}) require measurability or one-sided boundedness on a set of positive measure to eliminate \emph{all} non-continuous additive maps at once. By Proposition~\ref{prop:sharpness}(3), solutions of~(H1)--(H2) can have dense graphs in $(0,\infty)\times\mathbb{R}$, so local boundedness and measurability fail completely in our setting.
-  \item \emph{Information functions and entropy cocycles.} In axiomatic information theory~\cite{AczelDaroczy,Diderrich}, one studies the standalone four-term \emph{fundamental equation of information} $\psi(x) + (1-x)\psi\bigl(\frac{y}{1-x}\bigr) = \psi(y) + (1-y)\psi\bigl(\frac{x}{1-y}\bigr)$ on $(0,1)$. Diderrich~\cite{Diderrich} proved that bounded information functions equal Shannon's binary entropy, using Dar\'oczy and K\'atai's number-theoretic theorem~\cite{DaroczyKatai} and Erd\H{o}s's characterization of additive arithmetic functions~\cite{Erdos}; later Dar\'oczy and Maksa~\cite{DaroczyMaksa} showed that nonnegative information functions take the form $-x\log_2 x - (1-x)\log_2(1-x) + d(x)^2/(x(1-x))$. Neither theorem yields Theorem~\ref{thm:main}: Dar\'oczy--Maksa's quadratic term $-d(x)^2/x$ fails the multiplicative law $f(xy) = f(x) + f(y)$ by $-2d(x)d(y)$ (Remark~\ref{rem:daroczy-maksa}), while Diderrich characterizes the \emph{cocycle} $\psi$ rather than recovering $f$ modulo $\ker(\mathcal{G})$. Moreover, we bypass Erd\H{o}s~\cite{Erdos} and Dar\'oczy--K\'atai~\cite{DaroczyKatai} entirely via an elementary ten-line dyadic peeling induction on $\mathbb{Z}_{>0}$ (Lemma~\ref{lem:peeling}) paired with a balanced binary-tree binomial contraction (Lemma~\ref{lem:tree}).
-  \item \emph{Additive arithmetic functions.} Erd\H{o}s~\cite{Erdos} and K\'atai characterized $f : \mathbb{Z}_{>0} \to \mathbb{R}$ satisfying $f(mn) = f(m) + f(n)$ and $f(n+1) - f(n) \to 0$. On $\mathbb{Z}_{>0}$, every field derivation vanishes identically, so the K\"ahler obstruction $\Omega^1_{\mathbb{R}/\mathbb{Q}}$ is invisible on the integers; it emerges precisely across the algebraic-to-transcendental boundary $\overline{\mathbb{Q}}^+ \subset (0,\infty)$, where Theorem~\ref{thm:dilation} resolves it via $L_f(x)$.
+  \item \emph{Direct deduction of the full-ray case $F = \mathbb{R}$ (Corollary~\ref{cor:main}) from Diderrich~\cite{Diderrich}, and why proper subfields require Theorem~\ref{thm:subfield}:} On $F = \mathbb{R}$ ($D = (0,\infty)$), Corollary~\ref{cor:main} can be deduced in five lines from Diderrich's bounded information-function theorem~\cite{Diderrich}. Indeed, for $g(z) = z f(z)$, the coboundary $\mathcal{G}_f(x, y) = g(x + y) - g(x) - g(y)$ satisfies the four-term cocycle identity $\mathcal{G}_f(x, y) + \mathcal{G}_f(x + y, z) = \mathcal{G}_f(y, z) + \mathcal{G}_f(x, y + z)$ by telescoping; combining symmetry $\mathcal{G}_f(x, y) = \mathcal{G}_f(y, x)$ with positive $1$-homogeneity $\mathcal{G}_f(\lambda x, \lambda y) = \lambda\mathcal{G}_f(x, y)$ from~(H1) shows that $\psi_f(t) := \mathcal{G}_f(t, 1 - t)$ satisfies the fundamental equation of information
+  \[
+    \psi_f(x) + (1 - x)\psi_f\!\left(\frac{y}{1 - x}\right)
+    = \psi_f(y) + (1 - y)\psi_f\!\left(\frac{x}{1 - y}\right)
+    \qquad (x, y > 0,\; x + y < 1)
+  \]
+  and is bounded on $(0, 1)$ by~(H2). Applying Diderrich's theorem~\cite{Diderrich} on $(0, 1)$ yields $\psi_f(t) = c\,\mathcal{G}_{\ln}(t, 1 - t)$ with $c = f(2)/\ln 2$; $1$-homogeneity gives $\mathcal{G}_f = c\,\mathcal{G}_{\ln}$ on $(0,\infty)^2$, so $d(x) := x(f(x) - c\ln x)$ is additive on $(0,\infty)$ and satisfies $d(xy) = x\,d(y) + y\,d(x)$ by~(H1), whereupon Lemma~\ref{lem:extension} gives $f(x) = c\ln x + d(x)/x$.
+
+  Crucially, however, Diderrich's theorem is proved on the full real interval $(0, 1)$ (building on Dar\'oczy--K\'atai~\cite{DaroczyKatai} and Erd\H{o}s's distribution theorem~\cite{Erdos}) and \emph{cannot} be applied directly to a function $f : F \cap (0,\infty) \to \mathbb{R}$ defined only on a proper subfield $F \subsetneq \mathbb{R}$ (such as $\mathbb{Q}$, $\mathbb{Q}(\sqrt{2})$, or $\overline{\mathbb{Q}} \cap \mathbb{R}$), where extending $f$ to $(0,\infty)$ while preserving~(H2) is not known a priori. Theorem~\ref{thm:subfield} resolves all real subfields $F \subseteq \mathbb{R}$ uniformly in $\mathrm{ZF}$ by an elementary 20-line proof inside $F \cap (0,\infty)$ that bypasses Erd\H{o}s~\cite{Erdos}, Dar\'oczy--K\'atai~\cite{DaroczyKatai}, and Diderrich~\cite{Diderrich}.
+  \item \emph{Quadratic information functions and second-order derivations:} Dar\'oczy and Maksa~\cite{DaroczyMaksa} proved that nonnegative solutions of the information equation on $(0, 1)$ have the form $c\,\mathcal{G}_{\ln}(t, 1 - t) + d(t)^2/(t(1 - t))$. On $(0,\infty)$, the simplex term $d(t)^2/(t(1 - t))$ is generated as $\mathcal{G}_{f_2}(t, 1 - t)$ by $g_2(x) = -d(x)^2/x$, i.e., $f_2(x) = -(d(x)/x)^2$, which by itself fails~(H1) since $f_2(xy) - f_2(x) - f_2(y) = -2(d(x)/x)(d(y)/y)$. Remarkably, for an endoderivation $d : \mathbb{R} \to \mathbb{R}$, adding the coboundary-invisible term $d(d(x))/x$ cancels this product defect identically (Proposition~\ref{prop:sharpness}(5)), showing that two-sided boundedness $|\mathcal{G}_f(x, y)| \le M(x + y)$---not~(H1) plus $\mathcal{G}_f \ge 0$---is what excludes higher-order derivation terms.
 \end{enumerate}
 
 \begin{remark}[Axiomatic ledger]\label{rem:ledger}
-Throughout the paper we work over the standard ordered field $\mathbb{R}$ and take the natural logarithm $\ln : (0,\infty) \to \mathbb{R}$ as the fixed reference function satisfying $\ln(xy) = \ln x + \ln y$, $\ln 2 > 0$, and the elementary tangent inequality $\frac{t}{1+t} \le \ln(1+t) \le t$ for all $t > -1$ (with equality only at $t = 0$). Theorems~\ref{thm:main}, \ref{thm:subfield}, and~\ref{thm:dilation}, Corollary~\ref{cor:algebraic}, and parts~(1) and~(4) of Proposition~\ref{prop:sharpness} are proved purely in $\mathrm{ZF}$. Only parts~(2) and~(3) of Proposition~\ref{prop:sharpness} invoke $\mathrm{ZFC}$ (via a Hamel basis of $\mathbb{R}/\mathbb{Q}$ and a transcendence basis of $\mathbb{R}/\mathbb{Q}$, respectively) to exhibit wild counterexamples.
+Over the ordered field $\mathbb{R}$ we use only $\ln(xy) = \ln x + \ln y$, $\ln 2 > 0$, and $\frac{t}{1+t} \le \ln(1 + t) \le t$ ($t > -1$, equality iff $t = 0$). Theorem~\ref{thm:subfield}, Corollaries~\ref{cor:main}--\ref{cor:algebraic}, Theorem~\ref{thm:dilation}, and Proposition~\ref{prop:sharpness}(1), (4) are proved in $\mathrm{ZF}$; only Proposition~\ref{prop:sharpness}(2) (extending $v_3$ from $\mathbb{Q}^+$ to $(0,\infty)$), (3), and~(5) invoke $\mathrm{ZFC}$ to construct global Hamel bases or nontrivial derivations on $\mathbb{R}$.
 \end{remark}
 
-\section{Homogeneity and Entropy Bounds for the Gibbs--Shannon Coboundary}
+\section{Homogeneity and Entropy Bounds for the Gibbs--Shannon Coboundary}\label{sec:homog}
 
-Throughout Sections~\ref{sec:homog}--\ref{sec:tree}, let $F \subseteq \mathbb{R}$ be any subfield (so $\mathbb{Q} \subseteq F$) and let $D := F \cap (0,\infty)$ be its positive cone, which is closed under addition, multiplication, and reciprocals and contains $\mathbb{Q}^+$. Note that when $F = \mathbb{R}$, $D = (0,\infty)$, so Theorem~\ref{thm:main} is the special case $F = \mathbb{R}$ of Theorem~\ref{thm:subfield}.
+Throughout Sections~\ref{sec:homog}--\ref{sec:tree}, fix an arbitrary subfield $F \subseteq \mathbb{R}$ and put $D := F \cap (0,\infty)$ (so $\mathbb{Q}^+ \subseteq D$).
 
-\label{sec:homog}
 \begin{lemma}[Scaling, simplex reduction, and binary entropy norm]\label{lem:coboundary-basics}
 Let $f : D \to \mathbb{R}$ satisfy $f(xy) = f(x) + f(y)$ for all $x, y \in D$, and put $g(z) := z f(z)$ for $z \in D$. Then:
 \begin{enumerate}
   \item $f(1) = 0$, $f(x^{-1}) = -f(x)$, $g(xy) = x\,g(y) + y\,g(x)$ for all $x, y \in D$, and $g(z^k) = k z^{k-1} g(z)$ for all $z \in D$ and integers $k \ge 1$.
   \item $\mathcal{G}_f$ is positively $1$-homogeneous on $D$:
   \begin{equation}\label{eq:G-homog}
-    \mathcal{G}_f(\lambda x, \lambda y) = \lambda\,\mathcal{G}_f(x, y) \qquad \forall \lambda, x, y \in D.
+    \mathcal{G}_f(\lambda x, \lambda y) = \lambda\,\mathcal{G}_f(x, y) \qquad \forall\, \lambda, x, y \in D.
   \end{equation}
-  Consequently, $|\mathcal{G}_f(x,y)| \le M(x+y)$ holds for all $x,y \in D$ if and only if the restricted binary information function $\psi_f(t) := \mathcal{G}_f(t, 1-t)$ satisfies $|\psi_f(t)| \le M$ for all $t \in F \cap (0, 1)$.
-  \item For $f = \ln$, we have $0 < \mathcal{G}_{\ln}(x, y) \le (\ln 2)(x + y)$ for all $x, y > 0$, with equality on the right if and only if $x = y$.
+  Consequently, $|\mathcal{G}_f(x,y)| \le M(x+y)$ holds for all $x, y \in D$ if and only if $\psi_f(t) := \mathcal{G}_f(t, 1 - t)$ satisfies $|\psi_f(t)| \le M$ for all $t \in F \cap (0, 1)$.
+  \item For $f = \ln$, $0 < \mathcal{G}_{\ln}(x, y) \le (\ln 2)(x + y)$ for all $x, y > 0$, with equality on the right if and only if $x = y$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(1) Setting $x = y = 1$ in $f(xy) = f(x) + f(y)$ gives $f(1) = 2f(1)$, so $f(1) = 0$. Setting $y = x^{-1}$ then gives $0 = f(1) = f(x) + f(x^{-1})$. For all $x, y \in D$, $g(xy) = xy(f(x) + f(y)) = x\,g(y) + y\,g(x)$. Induction on $k \ge 1$ gives $g(z^{k+1}) = z\,g(z^k) + z^k g(z) = k z^k g(z) + z^k g(z) = (k+1)z^k g(z)$.
+(1) Setting $x = y = 1$ gives $f(1) = 0$, and $y = x^{-1}$ gives $f(x^{-1}) = -f(x)$. Then $g(xy) = xy(f(x) + f(y)) = x\,g(y) + y\,g(x)$, and induction on $k \ge 1$ yields $g(z^{k+1}) = z\,g(z^k) + z^k g(z) = (k + 1)z^k g(z)$.
 
-(2) Using $g(\lambda z) = \lambda\,g(z) + z\,g(\lambda)$ for $z \in \{x+y, x, y\}$, the $g(\lambda)$ terms cancel:
+(2) Using $g(\lambda z) = \lambda\,g(z) + z\,g(\lambda)$ for $z \in \{x + y, x, y\}$, the $g(\lambda)$ terms cancel:
 \[
   \mathcal{G}_f(\lambda x, \lambda y)
   = \bigl(\lambda g(x+y) + (x+y)g(\lambda)\bigr) - \bigl(\lambda g(x) + x g(\lambda)\bigr) - \bigl(\lambda g(y) + y g(\lambda)\bigr)
   = \lambda\,\mathcal{G}_f(x, y).
 \]
-For any $x, y \in D$, we have $\lambda := x + y \in D$ and $t := x/(x+y) \in F \cap (0, 1)$ with $1 - t = y/(x+y)$, so $\mathcal{G}_f(x, y) = (x+y)\psi_f(t)$ by~\eqref{eq:G-homog}, establishing the equivalence.
+For $x, y \in D$, setting $\lambda := x + y \in D$ and $t := x/(x + y) \in F \cap (0, 1)$ gives $\mathcal{G}_f(x, y) = (x + y)\psi_f(t)$.
 
-(3) For $x, y > 0$, write
-\[
-  \mathcal{G}_{\ln}(x, y) = (x + y)\ln(x + y) - x\ln x - y\ln y
-  = x\ln\!\left(1 + \frac{y}{x}\right) + y\ln\!\left(1 + \frac{x}{y}\right).
-\]
-Since $y/x > 0$ and $x/y > 0$, both logarithms are strictly positive, so $\mathcal{G}_{\ln}(x,y) > 0$. Applying $\ln u \le u - 1$ (valid for all $u > 0$, with equality if and only if $u = 1$) to $u_1 = \frac{x+y}{2x}$ and $u_2 = \frac{x+y}{2y}$ gives
-\[
-  \ln\!\left(1 + \frac{y}{x}\right) = \ln 2 + \ln\!\left(\frac{x+y}{2x}\right) \le \ln 2 + \frac{x+y}{2x} - 1,
-\]
-and symmetrically $\ln\bigl(1 + \frac{x}{y}\bigr) \le \ln 2 + \frac{x+y}{2y} - 1$. Multiplying by $x$ and $y$ respectively and adding yields
-\[
-  \mathcal{G}_{\ln}(x, y) \le (x + y)\ln 2 + \left(\frac{x+y}{2} - x\right) + \left(\frac{x+y}{2} - y\right) = (x + y)\ln 2,
-\]
-with equality if and only if $\frac{x+y}{2x} = \frac{x+y}{2y} = 1$, that is, $x = y$.
+(3) For $x, y > 0$, $\mathcal{G}_{\ln}(x, y) = x\ln(1 + \frac{y}{x}) + y\ln(1 + \frac{x}{y}) > 0$. Applying $\ln u \le u - 1$ (equality iff $u = 1$) to $u_1 = \frac{x+y}{2x}$ and $u_2 = \frac{x+y}{2y}$ gives $\ln(1 + \frac{y}{x}) = \ln 2 + \ln(\frac{x+y}{2x}) \le \ln 2 + \frac{x+y}{2x} - 1$ and $\ln(1 + \frac{x}{y}) \le \ln 2 + \frac{x+y}{2y} - 1$; multiplying by $x$ and $y$ and adding yields $\mathcal{G}_{\ln}(x, y) \le (x + y)\ln 2$, with equality if and only if $x = y$.
 \end{proof}
 
-We can immediately verify the sufficiency direction of Theorems~\ref{thm:main} and~\ref{thm:subfield} as well as Proposition~\ref{prop:sharpness}(4).
-
 \begin{lemma}[Sufficiency of the K\"ahler--Shannon form]\label{lem:sufficiency}
-Let $c \in \mathbb{R}$ and let $d : F \to \mathbb{R}$ be an additive field derivation, and define $f : D \to \mathbb{R}$ by $f(x) := c\ln x + d(x)/x$. Then $f$ satisfies $f(xy) = f(x) + f(y)$ for all $x, y \in D$, $\mathcal{G}_f(x, y) = c\,\mathcal{G}_{\ln}(x, y)$ for all $x, y \in D$, and $\sup_{x,y\in D} |\mathcal{G}_f(x,y)|/(x+y) = |c|\ln 2$.
+Let $c \in \mathbb{R}$ and let $d : F \to \mathbb{R}$ be an additive field derivation, and set $f(x) := c\ln x + d(x)/x$ on $D$. Then $f(xy) = f(x) + f(y)$ and $\mathcal{G}_f(x, y) = c\,\mathcal{G}_{\ln}(x, y)$ for all $x, y \in D$, and $\sup_{x,y\in D}|\mathcal{G}_f(x,y)|/(x+y) = |c|\ln 2$.
 \end{lemma}
 
 \begin{proof}
-For all $x, y \in D$, using $d(xy) = x\,d(y) + y\,d(x)$,
-\[
-  f(xy) = c\ln(xy) + \frac{x\,d(y) + y\,d(x)}{xy} = c\ln x + c\ln y + \frac{d(x)}{x} + \frac{d(y)}{y} = f(x) + f(y).
-\]
-Next, since $z f(z) = c z\ln z + d(z)$ and $d(x + y) = d(x) + d(y)$, the derivation $d$ cancels identically inside $\mathcal{G}_f(x, y)$:
-\[
-  \mathcal{G}_f(x, y) = c\bigl((x+y)\ln(x+y) - x\ln x - y\ln y\bigr) + \bigl(d(x+y) - d(x) - d(y)\bigr) = c\,\mathcal{G}_{\ln}(x, y).
-\]
-By Lemma~\ref{lem:coboundary-basics}(3), $|\mathcal{G}_f(x, y)| \le |c|(\ln 2)(x + y)$ for all $x, y \in D$, with equality at $x = y = 1 \in D$, so $\sup_{x,y\in D} |\mathcal{G}_f(x,y)|/(x+y) = |c|\ln 2$.
+Using $d(xy) = x\,d(y) + y\,d(x)$ gives $f(xy) = c\ln(xy) + (x\,d(y) + y\,d(x))/(xy) = f(x) + f(y)$. Since $z f(z) = c z\ln z + d(z)$ and $d(x + y) = d(x) + d(y)$, we have $\mathcal{G}_f(x, y) = c\,\mathcal{G}_{\ln}(x, y) + (d(x + y) - d(x) - d(y)) = c\,\mathcal{G}_{\ln}(x, y)$, and Lemma~\ref{lem:coboundary-basics}(3) gives $\sup_{x,y\in D}|\mathcal{G}_f(x,y)|/(x+y) = |c|\ln 2$ (attained at $x = y = 1 \in D$).
 \end{proof}
 
-\begin{remark}[Incompatibility of Dar\'oczy--Maksa's quadratic term with~(H1)]\label{rem:daroczy-maksa}
-In~\cite{DaroczyMaksa}, Dar\'oczy and Maksa showed that nonnegative solutions of the standalone information equation on $(0,1)$ include $-t\log_2 t - (1-t)\log_2(1-t) + d(t)^2/(t(1-t))$, which formally corresponds to replacing $d(x)/x$ by a quadratic term $\tilde{f}(x) = c\ln x - d(x)^2/x$ in $\mathcal{G}_{\tilde{f}}(t, 1-t)$ (using $d(1) = 0$ and $d(1-t) = -d(t)$). However, for $d \not\equiv 0$, $\tilde{f}$ never satisfies~(H1): choosing $x > 0$ with $d(x) \neq 0$, the Leibniz rule $d(x^2) = 2x\,d(x)$ gives
-\[
-  \tilde{f}(x^2) - 2\tilde{f}(x) = -\frac{4x^2 d(x)^2}{x^2} + \frac{2 d(x)^2}{x} = 2 d(x)^2\!\left(\frac{1}{x} - 2\right),
-\]
-which is nonzero for $x \neq 1/2$ (and at $x = 1/2$, $d(1/2) = 0$ in any case). Thus only the first-order K\"ahler term $d(x)/x$ is compatible with Napier's multiplicative law~\eqref{eq:log-law}.
-\end{remark}
+\section{Dyadic Top-Bit Peeling and Vanishing on $\mathbb{Q}^+$}\label{sec:peeling}
 
-\section{Dyadic Top-Bit Peeling and Vanishing on $\mathbb{Q}^+$}
-\label{sec:peeling}
-
-Now assume that $f : D \to \mathbb{R}$ satisfies $f(xy) = f(x) + f(y)$ and $|\mathcal{G}_f(x, y)| \le M(x + y)$ for all $x, y \in D$, where $M \ge 0$. Evaluating $|\mathcal{G}_f(1, 1)| \le M(1 + 1)$ using $f(1) = 0$ gives $|2f(2)| \le 2M$, so $|f(2)| \le M$. We subtract the base-$2$ logarithmic anchor by defining
+Assume $f : D \to \mathbb{R}$ satisfies~(H1) and $|\mathcal{G}_f(x, y)| \le M(x + y)$ on $D$ for a given $M \ge 0$. From $|\mathcal{G}_f(1, 1)| \le 2M$ and $f(1) = 0$ we obtain $|f(2)| \le M$. Define
 \begin{equation}\label{eq:anchor-sub}
   c := \frac{f(2)}{\ln 2} \in \left[-\frac{M}{\ln 2},\, \frac{M}{\ln 2}\right], \qquad
   r(x) := f(x) - c\ln x, \qquad
   d(x) := x\,r(x) \qquad (x \in D).
 \end{equation}
-Let us record the three immediate consequences of~\eqref{eq:anchor-sub}:
+Then:
 \begin{enumerate}
-  \item Since both $f$ and $c\ln$ satisfy~\eqref{eq:log-law} on $D$, so does $r$. By Lemma~\ref{lem:coboundary-basics}(1) applied to $r$, $d$ obeys the multiplicative Leibniz and power rules on $D$:
+  \item By Lemma~\ref{lem:coboundary-basics}(1) applied to $r$,
   \begin{equation}\label{eq:d-leibniz}
-    d(xy) = x\,d(y) + y\,d(x) \qquad \text{and} \qquad d(z^k) = k z^{k-1} d(z) \qquad \forall x, y, z \in D,\; \forall k \in \mathbb{Z}_{>0}.
+    d(xy) = x\,d(y) + y\,d(x) \qquad \text{and} \qquad d(z^k) = k z^{k-1} d(z) \qquad \forall\, x, y, z \in D,\; \forall\, k \in \mathbb{Z}_{>0}.
   \end{equation}
-  \item By choice of $c$, $r(2) = f(2) - \frac{f(2)}{\ln 2}\ln 2 = 0$, so $d(2) = 0$. Since $r(1) = 0$, $d(1) = 0$ as well, and~\eqref{eq:d-leibniz} yields $d(2^e) = e\,2^{e-1} d(2) = 0$ for every integer $e \ge 0$.
-  \item Since $\mathcal{G}_r(x, y) = d(x + y) - d(x) - d(y) = \mathcal{G}_f(x, y) - c\,\mathcal{G}_{\ln}(x, y)$, the triangle inequality and Lemma~\ref{lem:coboundary-basics}(3) yield the linear additive-defect bound
+  \item $r(1) = r(2) = 0$, so $d(1) = d(2) = 0$ and $d(2^e) = e\,2^{e-1} d(2) = 0$ for every integer $e \ge 0$.
+  \item Since $\mathcal{G}_r(x, y) = d(x + y) - d(x) - d(y) = \mathcal{G}_f(x, y) - c\,\mathcal{G}_{\ln}(x, y)$, Lemma~\ref{lem:coboundary-basics}(3) gives
   \begin{equation}\label{eq:d-defect-bound}
-    |d(x + y) - d(x) - d(y)| \le K(x + y) \qquad \forall x, y \in D, \qquad K := M + |c|\ln 2 \le 2M.
+    |d(x + y) - d(x) - d(y)| \le K(x + y) \qquad \forall\, x, y \in D, \qquad K := M + |c|\ln 2 \le 2M.
   \end{equation}
 \end{enumerate}
 
-Our first key step shows that~\eqref{eq:d-leibniz} and~\eqref{eq:d-defect-bound} with $d(2^e) = 0$ force $d$ to vanish identically on $\mathbb{Q}^+$. Instead of appealing to Erd\H{o}s's theorem on additive arithmetic functions, we peel off the highest binary bit of an integer $m$ to obtain a linear bound $|d(m)| \le 2Km$, and then amplify $m \mapsto m^b$.
-
 \begin{lemma}[Dyadic top-bit peeling and rational vanishing]\label{lem:peeling}
-Under~\eqref{eq:d-leibniz}, \eqref{eq:d-defect-bound}, and $d(2^e) = 0$ ($e \ge 0$), we have $|d(m)| \le 2Km$ for all $m \in \mathbb{Z}_{>0}$, and hence $d(q) = 0$ for all $q \in \mathbb{Q}^+$. In particular, $d(qz) = q\,d(z)$ for all $q \in \mathbb{Q}^+$ and $z \in D$.
+Under~\eqref{eq:d-leibniz}, \eqref{eq:d-defect-bound}, and $d(2^e) = 0$ ($e \ge 0$), we have $|d(m)| \le 2Km$ for all $m \in \mathbb{Z}_{>0}$, and hence $d(q) = 0$ for all $q \in \mathbb{Q}^+$ and $d(qz) = q\,d(z)$ for all $q \in \mathbb{Q}^+$, $z \in D$.
 \end{lemma}
 
 \begin{proof}
-We first prove $|d(m)| \le 2Km$ for all $m \in \mathbb{Z}_{>0}$ by strong induction on $m$. For $m = 1$, $d(1) = 0 \le 2K$. Now fix an integer $m \ge 2$ and assume that $|d(j)| \le 2Kj$ holds for all integers $1 \le j < m$. If $m = 2^e$ for some integer $e \ge 1$, then $d(m) = 0 \le 2Km$. Otherwise, let $2^e$ be the largest power of $2$ strictly less than $m$, and write $m = 2^e + m_1$ with $1 \le m_1 < 2^e$. Because $m$ and $2^{e+1}$ are integers satisfying $m = 2^e + m_1 < 2^{e+1}$, we have $m \le 2^{e+1} - 1$, and therefore $m + 2m_1 = m + 2(m - 2^e) = 3m - 2^{e+1} \le 3m - (m + 1) = 2m - 1 < 2m$. Applying~\eqref{eq:d-defect-bound} with $x = 2^e$ and $y = m_1$, using $d(2^e) = 0$ and the strong induction hypothesis $|d(m_1)| \le 2Km_1$, we obtain
+We prove $|d(m)| \le 2Km$ for all $m \in \mathbb{Z}_{>0}$ by strong induction on $m$. For $m = 1$, $d(1) = 0 \le 2K$. Fix $m \ge 2$ and assume $|d(j)| \le 2Kj$ for all $1 \le j < m$. If $m = 2^e$ ($e \ge 1$), then $d(m) = 0 \le 2Km$. Otherwise write $m = 2^e + m_1$ where $2^e < m < 2^{e+1}$, so $1 \le m_1 < 2^e$ and $m \le 2^{e+1} - 1$, giving $m + 2m_1 = 3m - 2^{e+1} \le 2m - 1 < 2m$. Applying~\eqref{eq:d-defect-bound} at $(2^e, m_1)$ with $d(2^e) = 0$, $|d(m_1)| \le 2Km_1$, and $K \ge 0$ gives
 \[
   |d(m)| = \bigl|\bigl(d(2^e + m_1) - d(2^e) - d(m_1)\bigr) + d(m_1)\bigr|
-  \le K(2^e + m_1) + |d(m_1)| \le Km + 2Km_1 < 2Km.
+  \le K m + 2K m_1 \le K(2m - 1) \le 2K m,
 \]
-This completes the strong induction, establishing $|d(N)| \le 2KN$ for every $N \in \mathbb{Z}_{>0}$.
-
-Now fix any $m \in \mathbb{Z}_{>0}$. For every integer $b \ge 1$, applying the linear bound $|d(N)| \le 2KN$ at $N = m^b \in \mathbb{Z}_{>0}$ together with the power rule $d(m^b) = b m^{b-1} d(m)$ from~\eqref{eq:d-leibniz} gives
-\[
-  b\,m^{b-1}|d(m)| = |d(m^b)| \le 2K m^b \quad \Longrightarrow \quad |d(m)| \le \frac{2Km}{b} \qquad \forall b \in \mathbb{Z}_{>0}.
-\]
-By the Archimedean property of $\mathbb{R}$, letting $b \to \infty$ forces $d(m) = 0$ for every $m \in \mathbb{Z}_{>0}$. Next, for any $q = a/b \in \mathbb{Q}^+$ with $a, b \in \mathbb{Z}_{>0}$, applying~\eqref{eq:d-leibniz} to $a = q b$ gives $0 = d(a) = q\,d(b) + b\,d(q) = b\,d(q)$, whence $d(q) = 0$. Finally, for any $q \in \mathbb{Q}^+$ and $z \in D$, $d(qz) = q\,d(z) + z\,d(q) = q\,d(z)$.
+completing the induction (including when $K = 0$). Applying $|d(N)| \le 2KN$ at $N = m^b$ ($b \in \mathbb{Z}_{>0}$) with $d(m^b) = b m^{b-1} d(m)$ gives $|d(m)| \le 2Km/b$ for all $b \ge 1$, so $d(m) = 0$ on $\mathbb{Z}_{>0}$. For $q = a/b \in \mathbb{Q}^+$ ($a, b \in \mathbb{Z}_{>0}$), $0 = d(a) = q\,d(b) + b\,d(q) = b\,d(q)$ gives $d(q) = 0$, whence $d(qz) = q\,d(z) + z\,d(q) = q\,d(z)$.
 \end{proof}
 
-\section{Balanced Binary-Tree Binomial Summation and Proofs of the Main Theorems}
-\label{sec:tree}
-
-Lemma~\ref{lem:peeling} already proves $f(q) = c\ln q$ on $\mathbb{Q}^+$, because $d(q) = 0$ implies $r(q) = d(q)/q = 0$. However, for irrational $x, y \in D$, we still know only the coarse linear inequality $|d(x+y) - d(x) - d(y)| \le K(x+y)$, not exact additivity $d(x+y) = d(x) + d(y)$. Notice why a naive left-to-right summation of the binomial expansion $(x+y)^N = \sum_{k=0}^N \binom{N}{k} x^k y^{N-k}$ would fail: adding $N + 1$ terms sequentially one at a time accumulates an error of order $N K (x+y)^N$, which after dividing by $d\bigl((x+y)^N\bigr) = N(x+y)^{N-1} d(x+y)$ leaves a non-vanishing $O(K(x+y))$ remainder! Summing the binomial summands along a \emph{balanced binary tree} reduces the accumulated defect from $N$ to $\log_2 N + 1$, giving an $(m+1)2^{-m}$ contraction that forces exact additivity.
+\section{Balanced Binary-Tree Summation and Proofs of the Main Results}\label{sec:tree}
 
 \begin{lemma}[Balanced binary-tree summation]\label{lem:tree}
-Let $d : D \to \mathbb{R}$ satisfy~\eqref{eq:d-defect-bound}. Fix any integer $m \ge 1$, put $N := 2^m$, and let $t_0, t_1, \ldots, t_N \in D$ be any $N + 1$ positive elements with total sum $S := \sum_{k=0}^N t_k \in D$. Then
+Let $d : D \to \mathbb{R}$ satisfy~\eqref{eq:d-defect-bound}. For any integer $m \ge 1$, $N := 2^m$, and $t_0, t_1, \dots, t_N \in D$ with $S := \sum_{k=0}^N t_k \in D$,
 \begin{equation}\label{eq:tree-bound}
   \left|d(S) - \sum_{k=0}^{N} d(t_k)\right| \le (m + 1) K S.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Define a sequence of finite tuples $L^{(0)}, L^{(1)}, \ldots, L^{(m+1)}$ of elements of $D$ recursively as follows. Set $L^{(0)} := (t_0, t_1, \ldots, t_N)$, which has length $\ell_0 = 2^m + 1$ and entry sum $S$. Given $L^{(j)} = (u_1, u_2, \ldots, u_{\ell_j})$ with $\ell_j \ge 2$ and $\sum_{i=1}^{\ell_j} u_i = S$, form $L^{(j+1)}$ by replacing each disjoint consecutive pair $(u_{2r-1}, u_{2r})$ for $1 \le r \le \lfloor \ell_j / 2 \rfloor$ with its sum $u_{2r-1} + u_{2r} \in D$, and appending the final unpaired entry $u_{\ell_j}$ unchanged if $\ell_j$ is odd. Clearly the sum of entries in $L^{(j+1)}$ remains equal to $S$, and its length satisfies $\ell_{j+1} = \lceil \ell_j / 2 \rceil$. By induction on $j$,
+Set $L^{(0)} := (t_0, \dots, t_N)$ of length $\ell_0 = 2^m + 1$ and entry sum $S$. Given $L^{(j)} = (u_1, \dots, u_{\ell_j})$ with $\ell_j \ge 2$ and $\sum_{i=1}^{\ell_j} u_i = S$, form $L^{(j+1)}$ by replacing each consecutive pair $(u_{2r-1}, u_{2r})$ ($1 \le r \le \lfloor \ell_j/2 \rfloor$) with $u_{2r-1} + u_{2r} \in D$, keeping $u_{\ell_j}$ unchanged if $\ell_j$ is odd. By induction, $\ell_j = 2^{m-j} + 1$ for $0 \le j \le m$, while $\ell_{m+1} = 1$ with $L^{(m+1)} = (S)$. At each level $0 \le j \le m$, any unpaired final entry cancels, so~\eqref{eq:d-defect-bound} gives
 \[
-  \ell_j = 2^{m - j} + 1 \qquad \text{for } 0 \le j \le m,
-\]
-since $\lceil (2^{m-j} + 1)/2 \rceil = 2^{m-j-1} + 1$ for $0 \le j \le m - 1$; at the final step $j = m$, $\ell_m = 2^0 + 1 = 2$, so $\ell_{m+1} = \lceil 2/2 \rceil = 1$ and $L^{(m+1)} = (S)$.
-
-At each tree level $0 \le j \le m$, any unpaired last element cancels between $\sum_{v \in L^{(j+1)}} d(v)$ and $\sum_{u \in L^{(j)}} d(u)$, so the triangle inequality and~\eqref{eq:d-defect-bound} give
-\begin{align*}
   \left|\sum_{v \in L^{(j+1)}} d(v) - \sum_{u \in L^{(j)}} d(u)\right|
-  &\le \sum_{r=1}^{\lfloor \ell_j / 2 \rfloor} \bigl|d(u_{2r-1} + u_{2r}) - d(u_{2r-1}) - d(u_{2r})\bigr| \\
-  &\le K \sum_{r=1}^{\lfloor \ell_j / 2 \rfloor} (u_{2r-1} + u_{2r})
+  \le \sum_{r=1}^{\lfloor \ell_j/2 \rfloor} \bigl|d(u_{2r-1} + u_{2r}) - d(u_{2r-1}) - d(u_{2r})\bigr|
   \le K \sum_{i=1}^{\ell_j} u_i = K S.
-\end{align*}
-Telescoping this estimate over the $m + 1$ levels $j = 0, 1, \ldots, m$ yields
-\begin{align*}
-  \left|d(S) - \sum_{k=0}^{N} d(t_k)\right|
-  &= \left|\sum_{v \in L^{(m+1)}} d(v) - \sum_{u \in L^{(0)}} d(u)\right| \\
-  &\le \sum_{j=0}^{m} \left|\sum_{v \in L^{(j+1)}} d(v) - \sum_{u \in L^{(j)}} d(u)\right|
-  \le (m + 1) K S. \qedhere
-\end{align*}
+\]
+Telescoping across $j = 0, \dots, m$ proves~\eqref{eq:tree-bound}.
 \end{proof}
 
 \begin{lemma}[Grothendieck difference extension from $D$ to $F$]\label{lem:extension}
-Let $F \subseteq \mathbb{R}$ be a subfield, put $D := F \cap (0,\infty)$, and let $d : D \to \mathbb{R}$ satisfy $d(x + y) = d(x) + d(y)$ and $d(xy) = x\,d(y) + y\,d(x)$ for all $x, y \in D$. Then $d$ extends uniquely to an additive field derivation $\tilde{d} : F \to \mathbb{R}$, defined by $\tilde{d}(x) := d(x)$ for $x \in D$, $\tilde{d}(0) := 0$, and $\tilde{d}(-x) := -d(x)$ for $x \in D$.
+Let $F \subseteq \mathbb{R}$ be a subfield, $D := F \cap (0,\infty)$, and let $d : D \to \mathbb{R}$ satisfy $d(x + y) = d(x) + d(y)$ and $d(xy) = x\,d(y) + y\,d(x)$ on $D$. Then $d$ extends uniquely to an additive field derivation $\tilde{d} : F \to \mathbb{R}$ via $\tilde{d}(x) := d(x)$ ($x \in D$), $\tilde{d}(0) := 0$, and $\tilde{d}(-x) := -d(x)$ ($x \in D$).
 \end{lemma}
 
 \begin{proof}
-Every $u \in F$ can be written as $u = x - y$ with $x, y \in D$ (for example, $x = |u| + 1 \in D$ and $y = |u| + 1 - u \in D$). We first check that $\tilde{d}(x - y) = d(x) - d(y)$ for all $x, y \in D$: if $x - y > 0$, putting $z := x - y \in D$ gives $x = z + y$, so $d(x) = d(z) + d(y)$ and $\tilde{d}(x - y) = d(z) = d(x) - d(y)$; if $x = y$, then $\tilde{d}(0) = 0 = d(x) - d(y)$; and if $x - y < 0$, putting $z := y - x \in D$ gives $y = z + x$, so $d(y) = d(z) + d(x)$ and $\tilde{d}(x - y) = \tilde{d}(-z) = -d(z) = d(x) - d(y)$.
-Now let $u = x_1 - y_1$ and $v = x_2 - y_2$ be arbitrary elements of $F$, with $x_1, y_1, x_2, y_2 \in D$. Since $u + v = (x_1 + x_2) - (y_1 + y_2)$ has $x_1 + x_2, y_1 + y_2 \in D$, additivity on $D$ gives
-\[
-  \tilde{d}(u + v) = d(x_1 + x_2) - d(y_1 + y_2) = \bigl(d(x_1) - d(y_1)\bigr) + \bigl(d(x_2) - d(y_2)\bigr) = \tilde{d}(u) + \tilde{d}(v).
-\]
-Likewise, $uv = (x_1 x_2 + y_1 y_2) - (x_1 y_2 + y_1 x_2)$ has both parenthesized terms in $D$. Applying additivity and the Leibniz rule on $D$ yields
+Every $u \in F$ writes as $u = x - y$ with $x, y \in D$ (e.g.\ $x = |u| + 1$, $y = |u| + 1 - u$). Checking the three sign cases of $x - y$ shows $\tilde{d}(x - y) = d(x) - d(y)$ for all $x, y \in D$. For $u = x_1 - y_1$ and $v = x_2 - y_2$ ($x_i, y_i \in D$), additivity on $D$ gives $\tilde{d}(u + v) = d(x_1 + x_2) - d(y_1 + y_2) = \tilde{d}(u) + \tilde{d}(v)$, while $uv = (x_1 x_2 + y_1 y_2) - (x_1 y_2 + y_1 x_2)$ gives
 \begin{align*}
-  \tilde{d}(uv) &= d(x_1 x_2 + y_1 y_2) - d(x_1 y_2 + y_1 x_2) \\
-  &= \bigl(x_1 d(x_2) + x_2 d(x_1) + y_1 d(y_2) + y_2 d(y_1)\bigr) - \bigl(x_1 d(y_2) + y_2 d(x_1) + y_1 d(x_2) + x_2 d(y_1)\bigr) \\
+  \tilde{d}(uv)
+  &= \bigl(x_1 d(x_2) + x_2 d(x_1) + y_1 d(y_2) + y_2 d(y_1)\bigr)
+     - \bigl(x_1 d(y_2) + y_2 d(x_1) + y_1 d(x_2) + x_2 d(y_1)\bigr) \\
   &= (x_1 - y_1)\bigl(d(x_2) - d(y_2)\bigr) + (x_2 - y_2)\bigl(d(x_1) - d(y_1)\bigr)
-  = u\,\tilde{d}(v) + v\,\tilde{d}(u).
+   = u\,\tilde{d}(v) + v\,\tilde{d}(u),
 \end{align*}
-Uniqueness of the extension is immediate because any additive map $\tilde{d} : F \to \mathbb{R}$ extending $d$ must satisfy $\tilde{d}(0) = 0$ and $\tilde{d}(-x) = -\tilde{d}(x) = -d(x)$ for $x \in D$.
+with uniqueness forced by $\tilde{d}(0) = 0$ and $\tilde{d}(-x) = -\tilde{d}(x)$.
 \end{proof}
 
-\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:subfield}]
-Sufficiency was proved in Lemma~\ref{lem:sufficiency}. Conversely, let $F \subseteq \mathbb{R}$ be a subfield, put $D := F \cap (0,\infty)$, and suppose $f : D \to \mathbb{R}$ satisfies $f(xy) = f(x) + f(y)$ and $|\mathcal{G}_f(x,y)| \le M(x+y)$ for all $x, y \in D$. Define $c := f(2)/\ln 2 \in [-M/\ln 2,\, M/\ln 2]$ and $d(x) := x(f(x) - c\ln x)$ on $D$ as in~\eqref{eq:anchor-sub}.
-
-Fix any $x, y \in D$ and any integer $m \ge 1$, and set $N := 2^m$. Consider the $N + 1$ summands
-\[
-  t_k := \binom{N}{k} x^k y^{N - k} \in D \qquad (0 \le k \le N),
-\]
-whose sum is $S = \sum_{k=0}^N t_k = (x + y)^N \in D$. By~\eqref{eq:d-leibniz}, $d(S) = d\bigl((x + y)^N\bigr) = N(x + y)^{N-1} d(x + y)$. On the other hand, for each $0 \le k \le N$, Lemma~\ref{lem:peeling} ($\mathbb{Q}^+$-linearity $d(qz) = q\,d(z)$) and~\eqref{eq:d-leibniz} give
+\begin{proof}[Proof of Theorem~\ref{thm:subfield} and Corollaries~\ref{cor:main}--\ref{cor:algebraic}]
+Sufficiency holds by Lemma~\ref{lem:sufficiency}. Conversely, let $f : D \to \mathbb{R}$ satisfy~(H1) and~(H2) with bound $M \ge 0$, and define $c = f(2)/\ln 2$ and $d(x) = x(f(x) - c\ln x)$ as in~\eqref{eq:anchor-sub}. Fix $x, y \in D$, $m \ge 1$, and $N := 2^m$, and put $t_k := \binom{N}{k} x^k y^{N-k} \in D$ ($0 \le k \le N$), so $S = \sum_{k=0}^N t_k = (x + y)^N$. By~\eqref{eq:d-leibniz} and Lemma~\ref{lem:peeling} ($d(qz) = q\,d(z)$), we have $d(S) = N(x + y)^{N-1} d(x + y)$ and
 \begin{align*}
-  d(t_k) &= \binom{N}{k} d(x^k y^{N - k})
-  = \binom{N}{k}\bigl(y^{N - k} d(x^k) + x^k d(y^{N - k})\bigr) \\
-  &= \binom{N}{k} k x^{k - 1} y^{N - k} d(x) + \binom{N}{k}(N - k) x^k y^{N - k - 1} d(y),
+  \sum_{k=0}^N d(t_k)
+  &= \sum_{k=1}^N \binom{N}{k} k x^{k-1} y^{N-k} d(x) + \sum_{k=0}^{N-1} \binom{N}{k}(N - k) x^k y^{N-k-1} d(y) \\
+  &= N(x + y)^{N-1}\bigl(d(x) + d(y)\bigr).
 \end{align*}
-where the first term vanishes for $k = 0$ and the second vanishes for $k = N$. Using the binomial identities $k\binom{N}{k} = N\binom{N-1}{k-1}$ ($1 \le k \le N$) and $(N - k)\binom{N}{k} = N\binom{N-1}{k}$ ($0 \le k \le N - 1$), we sum over $0 \le k \le N$:
-\begin{align*}
-  \sum_{k=0}^{N} d(t_k)
-  &= N\,d(x) \sum_{k=1}^{N} \binom{N - 1}{k - 1} x^{k - 1} y^{(N - 1) - (k - 1)}
-     + N\,d(y) \sum_{k=0}^{N - 1} \binom{N - 1}{k} x^k y^{(N - 1) - k} \\
-  &= N(x + y)^{N - 1}\bigl(d(x) + d(y)\bigr).
-\end{align*}
-Substituting these two exact evaluations into Lemma~\ref{lem:tree} gives
+Applying Lemma~\ref{lem:tree} and dividing by $N(x + y)^{N-1} = 2^m(x + y)^{2^m - 1} > 0$ yields
 \[
-  N(x + y)^{N - 1}\bigl|d(x + y) - d(x) - d(y)\bigr| = \left|d(S) - \sum_{k=0}^{N} d(t_k)\right| \le (m + 1) K(x + y)^N.
+  \bigl|d(x + y) - d(x) - d(y)\bigr| \le \frac{m + 1}{2^m}\,K(x + y) \qquad \forall\, m \ge 1.
 \]
-Dividing both sides by $N(x + y)^{N - 1} = 2^m(x + y)^{2^m - 1} > 0$ yields
-\[
-  \bigl|d(x + y) - d(x) - d(y)\bigr| \le \frac{m + 1}{2^m}\,K(x + y) \qquad \forall m \ge 1.
-\]
-For $m \ge 2$, the binomial expansion of $(1 + 1)^m$ gives $2^m \ge 1 + m + \binom{m}{2} > \frac{1}{2}m^2$, so $0 < \frac{m + 1}{2^m} < \frac{2(m + 1)}{m^2} \to 0$ as $m \to \infty$. Therefore $d(x + y) = d(x) + d(y)$ for all $x, y \in D$.
+Since $2^m > \frac{1}{2}m^2$ for $m \ge 2$, letting $m \to \infty$ forces $d(x + y) = d(x) + d(y)$ on $D$. Lemma~\ref{lem:extension} extends $d$ uniquely to an additive field derivation $\tilde{d} : F \to \mathbb{R}$ with $f(x) = c\ln x + \tilde{d}(x)/x$ on $D$. If $c_1\ln x + \tilde{d}_1(x)/x = c_2\ln x + \tilde{d}_2(x)/x$ on $D$, then $\tilde{d}_i(1) = \tilde{d}_i(2) = 0$ gives $c_1 = c_2$ at $x = 2$, whence $\tilde{d}_1 = \tilde{d}_2$. Finally, Lemma~\ref{lem:sufficiency} gives $\sup_{x,y\in D}|\mathcal{G}_f(x,y)|/(x+y) = |c|\ln 2 \le M$, so $|c| \le M/\ln 2$.
 
-By Lemma~\ref{lem:extension}, $d$ extends uniquely to an additive field derivation $\tilde{d} : F \to \mathbb{R}$, and $f(x) = c\ln x + \tilde{d}(x)/x$ holds for all $x \in D$. For uniqueness of the pair $(c, \tilde{d})$, suppose $c_1\ln x + \tilde{d}_1(x)/x = c_2\ln x + \tilde{d}_2(x)/x$ on $D$. Since every additive field derivation on $F$ satisfies $\tilde{d}_i(1) = \tilde{d}_i(1\cdot 1) = 2\tilde{d}_i(1) \implies \tilde{d}_i(1) = 0$ and $\tilde{d}_i(2) = \tilde{d}_i(1 + 1) = 0$, evaluating at $x = 2 \in D$ gives $c_1\ln 2 = c_2\ln 2$, so $c_1 = c_2$; then $\tilde{d}_1(x) = \tilde{d}_2(x)$ on $D$, whence $\tilde{d}_1 = \tilde{d}_2$ on $F$ by Lemma~\ref{lem:extension}. Finally, Lemma~\ref{lem:sufficiency} gives $\sup_{x,y\in D} |\mathcal{G}_f(x,y)|/(x+y) = |c|\ln 2 \le M$, so $|c| \le M/\ln 2$. Specializing to $F = \mathbb{R}$ establishes Theorem~\ref{thm:main}.
+Corollary~\ref{cor:main} is the case $F = \mathbb{R}$. For Corollary~\ref{cor:algebraic}, let $\alpha \in D \subseteq F \subseteq \overline{\mathbb{Q}} \cap \mathbb{R}$ have minimal polynomial $P(T) = \sum_{j=0}^n a_j T^j \in \mathbb{Q}[T]$ ($n \ge 1$). Since $d|_{\mathbb{Q}} \equiv 0$, $0 = d(P(\alpha)) = P'(\alpha)\,d(\alpha)$ with $\deg P' = n - 1 < \deg P$, so $P'(\alpha) \neq 0$ and $d(\alpha) = 0$.
 \end{proof}
 
-\begin{proof}[Proof of Corollary~\ref{cor:algebraic}]
-By Theorem~\ref{thm:subfield}, $f(x) = c\ln x + d(x)/x$ for a unique additive field derivation $d : F \to \mathbb{R}$. Since $d(1) = 0$, additivity implies $d(m) = 0$ for all $m \in \mathbb{Z}$, and the Leibniz rule on $a = q b$ gives $d(q) = 0$ for all $q \in \mathbb{Q}$. Now let $\alpha \in D \subseteq F \subseteq \overline{\mathbb{Q}} \cap \mathbb{R}$, and let $P(T) = \sum_{j=0}^n a_j T^j \in \mathbb{Q}[T]$ be the minimal polynomial of $\alpha$ over $\mathbb{Q}$ ($n = \deg P \ge 1$). Applying the additive map $d$ to $0 = P(\alpha)$ and using $d(a_j \alpha^j) = a_j d(\alpha^j) + \alpha^j d(a_j) = j a_j \alpha^{j-1} d(\alpha)$ gives
-\[
-  0 = d\bigl(P(\alpha)\bigr) = \sum_{j=1}^{n} j a_j \alpha^{j - 1} d(\alpha) = P'(\alpha)\,d(\alpha).
-\]
-Because $P \in \mathbb{Q}[T]$ is irreducible of degree $n \ge 1$ over a field of characteristic $0$, its formal derivative $P' \in \mathbb{Q}[T]$ is a nonzero polynomial of degree $n - 1 < \deg P$, so $P'(\alpha) \neq 0$ by minimality of $\deg P$. Hence $d(\alpha) = 0$, and $f(\alpha) = c\ln\alpha$.
-\end{proof}
-
-\section{The Discrete Dilation Observable and Sharpness Counterexamples}
+\section{The Discrete Dilation Observable and Sharpness Proofs}
 
 \begin{proof}[Proof of Theorem~\ref{thm:dilation}]
-Suppose $f : (0,\infty) \to \mathbb{R}$ satisfies~(H1) and~(H2). By Theorem~\ref{thm:main}, $f(z) = c\ln z + d(z)/z$ for a unique $c \in \mathbb{R}$ and a unique additive field derivation $d : \mathbb{R} \to \mathbb{R}$. Fix any $x > 0$. Since $d$ is additive with $d(1) = 0$, we have $d(nx) = n\,d(x)$ and $d(nx + 1) = d(nx) + d(1) = n\,d(x)$ for every integer $n \ge 1$. Therefore
-\begin{align*}
-  nx\bigl(f(nx + 1) - f(nx)\bigr)
-  &= c\,nx\ln\!\left(\frac{nx + 1}{nx}\right) + nx\!\left(\frac{n\,d(x)}{nx + 1} - \frac{n\,d(x)}{nx}\right) \\
-  &= c\,nx\ln\!\left(1 + \frac{1}{nx}\right) - \frac{nx}{nx + 1}\cdot\frac{d(x)}{x}.
-\end{align*}
-Applying the elementary inequality $\frac{t}{1+t} \le \ln(1 + t) \le t$ at $t = (nx)^{-1} > 0$ gives
-\[
-  \frac{nx}{nx + 1} \le nx\ln\!\left(1 + \frac{1}{nx}\right) \le 1 \qquad \forall n \in \mathbb{Z}_{>0}.
-\]
-Sending $n \to \infty$ gives $\lim_{n\to\infty} nx\ln\bigl(1 + (nx)^{-1}\bigr) = 1$ and $\lim_{n\to\infty} \frac{nx}{nx+1} = 1$, proving that $L_f(x)$ exists for every $x > 0$ and equals $c - d(x)/x$. At $x = 1$, since $d(1) = 0$, $L_f(1) = c$. Consequently, $L_f(x) = L_f(1)$ holds for all $x > 0$ if and only if $d(x) = 0$ for all $x > 0$, which by Lemma~\ref{lem:extension} holds if and only if $d \equiv 0$, i.e., $f(x) = c\ln x$ for all $x > 0$. Conversely, if $f(x) = c\ln x$ with $|c| \le M/\ln 2$, then~(H1) and~(H2) hold by Lemma~\ref{lem:sufficiency} and $L_f(x) = c = L_f(1)$ for all $x > 0$.
+By Corollary~\ref{cor:main}, $f(z) = c\ln z + d(z)/z$ on $(0,\infty)$. Since $d(nx + 1) = d(nx) + d(1) = n\,d(x)$ for $n \in \mathbb{Z}_{>0}$, we have $nx(f(nx + 1) - f(nx)) = c\,nx\ln(1 + (nx)^{-1}) - \frac{nx}{nx+1}\frac{d(x)}{x}$. Using $\frac{nx}{nx+1} \le nx\ln(1 + (nx)^{-1}) \le 1$ and letting $n \to \infty$ gives $L_f(x) = c - d(x)/x$ and $L_f(1) = c$, so $L_f(x) = L_f(1)$ on $(0,\infty)$ if and only if $d \equiv 0$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:sharpness}]
-(1) Let $f(x) := (x + 1)^{-1}$ on $(0,\infty)$. For all $x, y > 0$, $0 < z f(z) = \frac{z}{z+1} < 1$, so
+(1) For $f(x) = (x + 1)^{-1}$, clearing denominators gives
 \[
-  \mathcal{G}_f(x, y) = \frac{x + y}{x + y + 1} - \frac{x}{x + 1} - \frac{y}{y + 1}
+  \mathcal{G}_f(x, y)
+  = \frac{x + y}{x + y + 1} - \frac{x}{x + 1} - \frac{y}{y + 1}
+  = -\frac{xy(x + y + 2)}{(x + 1)(y + 1)(x + y + 1)},
 \]
-satisfies $-\frac{x}{x+1} - \frac{y}{y+1} < \mathcal{G}_f(x,y) < \frac{x+y}{x+y+1}$. Since $0 < \frac{z}{z+1} < z$ for every $z > 0$, we have $|\mathcal{G}_f(x,y)| < x + y$, so~(H2) holds with $M = 1$. Moreover, for each $x > 0$,
-\[
-  nx\bigl(f(nx + 1) - f(nx)\bigr) = \frac{-nx}{(nx + 2)(nx + 1)} \longrightarrow 0 \qquad (n \to \infty),
-\]
-so~(H3) holds with $L_f(x) \equiv 0$. Yet $f(1\cdot 1) = \frac{1}{2} \neq 1 = f(1) + f(1)$, so~(H1) fails.
+so $0 < -\mathcal{G}_f(x, y) < \frac{xy(x+y+2)}{xy(x+y+1)} < 2$, and also $(x + y)(x + 1)(y + 1)(x + y + 1) - xy(x + y + 2) > 0$ for all $x, y > 0$, proving $|\mathcal{G}_f(x, y)| < x + y$ ($M = 1$). Also $nx(f(nx + 1) - f(nx)) = \frac{-nx}{(nx+2)(nx+1)} \to 0$, so $L_f \equiv 0$, whereas $f(1) = \frac{1}{2} \neq 0$.
 
-(2) Define $v_3 : \mathbb{Q}^+ \to \mathbb{Z}$ by $v_3(3^k a/b) := k$ for integers $k \in \mathbb{Z}$ and $a, b \in \mathbb{Z}_{>0}$ with $\gcd(ab, 3) = 1$; unique prime factorization in $\mathbb{Z}$ implies $v_3(qr) = v_3(q) + v_3(r)$ for all $q, r \in \mathbb{Q}^+$. In $\mathrm{ZFC}$, the set $\{\ln p : p \text{ prime}\}$ is $\mathbb{Q}$-linearly independent in $\mathbb{R}$ (again by unique factorization in $\mathbb{Z}$) and therefore extends to a Hamel basis $\mathcal{H}$ of $\mathbb{R}$ over $\mathbb{Q}$. Defining the $\mathbb{Q}$-linear map $A : \mathbb{R} \to \mathbb{R}$ on $\mathcal{H}$ by $A(\ln 3) := 1$ and $A(h) := 0$ for $h \in \mathcal{H} \setminus \{\ln 3\}$ defines $f(x) := A(\ln x)$ satisfying~(H1) on $(0,\infty)$ and agreeing with $v_3$ on $\mathbb{Q}^+$, with $f(2) = 0$ and $f(3) = 1 \neq 0$. Moreover, for every integer $k \ge 1$, putting $m := 3^k - 1$ and $n := 1$ gives $f(m) = v_3(3^k - 1) = 0$, $f(1) = 0$, and $f(m + n) = v_3(3^k) = k$, so
-\[
-  \frac{\mathcal{G}_f(3^k - 1, 1)}{(3^k - 1) + 1} = \frac{3^k \cdot k - 0 - 0}{3^k} = k \longrightarrow \infty \qquad (k \to \infty),
-\]
-explicitly violating~(H2) already on $\mathbb{Z}_{>0}$.
+(2) By unique prime factorization, $v_3(qr) = v_3(q) + v_3(r)$ on $\mathbb{Q}^+$, and in $\mathrm{ZFC}$ extending $\{\ln p : p \text{ prime}\}$ to a Hamel basis $\mathcal{H}$ of $\mathbb{R}/\mathbb{Q}$ with $A(\ln 3) = 1$, $A|_{\mathcal{H}\setminus\{\ln 3\}} = 0$ defines $f(x) = A(\ln x)$ extending $v_3$ to $(0,\infty)$ with $f(2) = 0$, $f(3) = 1$, $\mathcal{G}_f(3^k - 1, 1)/3^k = k \to \infty$, and $(3^k - 1)(f(3^k) - f(3^k - 1)) = (3^k - 1)k \to \infty$.
 
-(3) Since $\pi$ is transcendental over $\mathbb{Q}$, $\{\pi\}$ extends via Zorn's lemma in $\mathrm{ZFC}$ to a transcendence basis $\mathcal{B}$ of $\mathbb{R}$ over $\mathbb{Q}$. By the standard extension theorem for derivations in characteristic~$0$~\cite[Theorem~14.2.2]{Kuczma}, setting $d(\pi) := 1$ and $d(b) := 0$ for $b \in \mathcal{B} \setminus \{\pi\}$ extends uniquely to a $\mathbb{Q}$-derivation on the purely transcendental subfield $\mathbb{Q}(\mathcal{B})$ (via formal partial differentiation with respect to $\pi$) and then uniquely to its algebraic extension $\mathbb{R}$ (via $d(\alpha) = -P^d(\alpha)/P'(\alpha)$, where $P \in \mathbb{Q}(\mathcal{B})[T]$ is the minimal polynomial of $\alpha$ over $\mathbb{Q}(\mathcal{B})$ and $P^d$ applies $d$ to the coefficients of $P$). By Lemma~\ref{lem:sufficiency} and Corollary~\ref{cor:algebraic}, $f(x) := \ln x + d(x)/x$ satisfies~(H1) and~(H2) with sharp constant $M = \ln 2$ and satisfies $f(\alpha) = \ln\alpha$ on $\overline{\mathbb{Q}}^+$, while $f(\pi) = \ln\pi + \pi^{-1} \neq \ln\pi$ and $L_f(\pi) = 1 - \pi^{-1} \neq 1 = L_f(1)$ by Theorem~\ref{thm:dilation}.
+(3) Extending $\{\pi\}$ to a transcendence basis $\mathcal{B}$ of $\mathbb{R}/\mathbb{Q}$ in $\mathrm{ZFC}$ and setting $d(\pi) = 1$, $d|_{\mathcal{B}\setminus\{\pi\}} = 0$ yields an additive field derivation $d : \mathbb{R} \to \mathbb{R}$~\cite[Theorem~14.2.2]{Kuczma}. By Lemma~\ref{lem:sufficiency} and Theorem~\ref{thm:dilation}, $f(x) = \ln x + d(x)/x$ satisfies~(H1) and~(H2) ($M = \ln 2$) with $L_f(\pi) = 1 - \pi^{-1} \neq 1 = L_f(1)$. Given $(x_0, y_0) \in (0,\infty) \times \mathbb{R}$ and $\varepsilon > 0$, put $v_0 := x_0(y_0 - \ln x_0)$ and choose $\delta \in (0, \min(\varepsilon, x_0/2))$ so that $|u - x_0|, |v - v_0| < \delta \implies |\ln u + v/u - y_0| < \varepsilon$; picking $q_1, q_2 \in \mathbb{Q}$ with $|q_1 - v_0| < \delta$ and $|(q_1\pi + q_2) - x_0| < \delta$ gives $x := q_1\pi + q_2 > 0$ with $d(x) = q_1$, $|x - x_0| < \varepsilon$, and $|f(x) - y_0| < \varepsilon$.
 
-To verify that the graph of $f$ is dense in $(0,\infty) \times \mathbb{R}$, fix any target $(x_0, y_0) \in (0,\infty) \times \mathbb{R}$ and any $\varepsilon > 0$. By continuity of the map $\Phi(u, v) := \ln u + v/u$ at $(x_0, v_0)$ where $v_0 := x_0(y_0 - \ln x_0)$ (note $\Phi(x_0, v_0) = y_0$), choose $\delta \in \bigl(0, \min(\varepsilon, x_0/2)\bigr)$ such that $|u - x_0| < \delta$ and $|v - v_0| < \delta$ imply $|\Phi(u, v) - y_0| < \varepsilon$. First pick a rational $q_1 \in \mathbb{Q}$ with $|q_1 - v_0| < \delta$; then by density of $\mathbb{Q}$ in $\mathbb{R}$ pick $q_2 \in \mathbb{Q}$ with $|(q_1\pi + q_2) - x_0| < \delta$, and set $x := q_1\pi + q_2 > x_0/2 > 0$. Because $d|_{\mathbb{Q}} \equiv 0$ and $d(\pi) = 1$, we have $d(x) = q_1 d(\pi) + d(q_2) = q_1$, so $f(x) = \ln x + d(x)/x = \Phi(x, q_1)$, giving $|x - x_0| < \delta < \varepsilon$ and $|f(x) - y_0| < \varepsilon$. In particular, $f$ is unbounded above and below on every nonempty open interval in $(0,\infty)$.
+(4) If $|\mathcal{G}_f(x, y)| \le M(x + y)^\beta$ on $D$ with $\beta \neq 1$, then $2^k \in \mathbb{Q}^+ \subseteq D$ and~\eqref{eq:G-homog} give $2^k|\mathcal{G}_f(x, y)| = |\mathcal{G}_f(2^k x, 2^k y)| \le M 2^{k\beta}(x + y)^\beta$, so $|\mathcal{G}_f(x, y)| \le M 2^{k(\beta - 1)}(x + y)^\beta$ for all $k \in \mathbb{Z}$; sending $k \to -\infty$ ($\beta > 1$) or $k \to +\infty$ ($\beta < 1$) gives $\mathcal{G}_f \equiv 0$, so Theorem~\ref{thm:subfield} with $M = 0$ yields $c = 0$ and $f(x) = d(x)/x$.
 
-(4) Suppose $f : D \to \mathbb{R}$ satisfies~(H1) and $|\mathcal{G}_f(x,y)| \le M(x+y)^\beta$ for all $x, y \in D$ with $\beta \neq 1$. Fix any $x, y \in D$. For every integer $k \in \mathbb{Z}$, we have $2^k \in \mathbb{Q}^+ \subseteq D$, so Lemma~\ref{lem:coboundary-basics}(2) gives
-\[
-  2^k |\mathcal{G}_f(x, y)| = |\mathcal{G}_f(2^k x, 2^k y)| \le M\bigl(2^k(x + y)\bigr)^\beta = M\,2^{k\beta}(x + y)^\beta,
-\]
-whence $|\mathcal{G}_f(x, y)| \le M\,2^{k(\beta - 1)}(x + y)^\beta$ for all $k \in \mathbb{Z}$. Letting $k \to -\infty$ if $\beta > 1$, or $k \to +\infty$ if $\beta < 1$, forces $\mathcal{G}_f(x, y) = 0$ for all $x, y \in D$. Thus~(H2) holds with $M = 0$, and Theorem~\ref{thm:subfield} yields $|c| \le 0/\ln 2 = 0$, so $f(x) = d(x)/x$ (which vanishes identically when $F \subseteq \overline{\mathbb{Q}} \cap \mathbb{R}$ by Corollary~\ref{cor:algebraic}).
+(5) Let $d : \mathbb{R} \to \mathbb{R}$ be an additive field derivation with $d(\pi) = 1$, and define $f_{\mathrm{DM}}$ by~\eqref{eq:f-DM} with $c \ge 0$. Applying $d$ to $d(xy) = x\,d(y) + y\,d(x)$ gives $d(d(xy)) = x\,d(d(y)) + 2\,d(x)d(y) + y\,d(d(x))$; dividing by $xy$ and subtracting $\frac{d(xy)^2}{x^2 y^2} = \frac{d(x)^2}{x^2} + \frac{2\,d(x)d(y)}{xy} + \frac{d(y)^2}{y^2}$ cancels the mixed product $\frac{2\,d(x)d(y)}{xy}$ identically, proving $f_{\mathrm{DM}}(xy) = f_{\mathrm{DM}}(x) + f_{\mathrm{DM}}(y)$. Next, $z f_{\mathrm{DM}}(z) = c z\ln z + d(d(z)) - d(z)^2/z$; because $d \circ d$ is additive, $d(d(x + y)) - d(d(x)) - d(d(y)) = 0$, leaving
+\begin{align*}
+  \mathcal{G}_{f_{\mathrm{DM}}}(x, y)
+  &= c\,\mathcal{G}_{\ln}(x, y) + \frac{d(x)^2}{x} + \frac{d(y)^2}{y} - \frac{\bigl(d(x) + d(y)\bigr)^2}{x + y} \\
+  &= c\,\mathcal{G}_{\ln}(x, y) + \frac{\bigl(y\,d(x) - x\,d(y)\bigr)^2}{x y (x + y)} \;\ge\; 0.
+\end{align*}
+Choosing $t_k \in \mathbb{Q}(\pi) \cap (\frac{1}{4}, \frac{3}{4})$ of the form $t_k = k\pi + q_k$ ($k \in \mathbb{Z}_{>0}$, $q_k \in \mathbb{Q}$) gives $d(t_k) = k$, so $\mathcal{G}_{f_{\mathrm{DM}}}(t_k, 1 - t_k) \ge \frac{k^2}{1/4} = 4k^2 \to +\infty$, violating~(H2) and excluding $c\ln x + \tilde{d}(x)/x$ by Lemma~\ref{lem:sufficiency}.
 \end{proof}
 
-\begin{remark}[Ancillary verification]\label{rem:ancillary}
-All proofs in this article are self-contained pen-and-paper arguments. As an independent check, the standalone Python~3 script \code{anc/verify.py} (standard library only), archived at \href{https://doi.org/10.5281/zenodo.24911639}{\nolinkurl{doi:10.5281/zenodo.24911639}} and \url{https://github.com/tommac/kahler-shannon-logarithm}, verifies the scaling and binary-entropy identities of Lemma~\ref{lem:coboundary-basics}, the dyadic top-bit peeling bound of Lemma~\ref{lem:peeling}, the balanced binary-tree polynomial bound of Lemma~\ref{lem:tree}, the discrete limit~\eqref{eq:Lf-formula}, and the sharpness examples of Proposition~\ref{prop:sharpness}.
+\begin{remark}[Verification scope]\label{rem:ancillary}
+Table~\ref{tab:log-scope} separates the choice-free analytical proofs and $\mathrm{ZFC}$ existence arguments in the text from the symbolic polynomial-ring, rational-function field-derivation, and finite tree/peeling checks in the standalone Python~3 script \code{anc/verify.py} (standard library only, \code{RuntimeError}-guarded, replayed offline in \code{python:3.12.7-slim}), archived at \href{https://doi.org/10.5281/zenodo.25180785}{\nolinkurl{doi:10.5281/zenodo.25180785}} (source repository at \href{https://github.com/tommac/kahler-shannon-logarithm}{\nolinkurl{github.com/tommac/kahler-shannon-logarithm}}).
 \end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Verification scope separating analytical proofs from symbolic polynomial-ring and finite checks in \texttt{anc/verify.py}.}\label{tab:log-scope}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Result & Method in \code{anc/verify.py} & Exact scope and boundary \\
+\midrule
+Lemma~\ref{lem:coboundary-basics} \& Lemma~\ref{lem:extension} & Symbolic algebra in $7$- and $8$-variable polynomial rings over $\mathbb{Q}$ & Proves positive $1$-homogeneity~\eqref{eq:G-homog} and the Grothendieck difference-extension Leibniz identity symbolically over $\mathbb{Q}$. \\
+\addlinespace[3pt]
+Lemma~\ref{lem:peeling} \& Lemma~\ref{lem:tree} & Exact $\mathbb{Q}$ arithmetic ($m < 10^4$, incl.\ $K=0$) \& degree-$2^m$ trees ($m \le 6$) & Finite sanity checks of the general strong-induction peeling proof and balanced binary-tree binomial contraction. \\
+\addlinespace[3pt]
+Corollary~\ref{cor:algebraic} \& Theorem~\ref{thm:dilation} & Exact $\mathbb{Q}(\sqrt{2},\sqrt{3})$ separability \& symbolic $\mathbb{Q}[n,x,dx]$ algebra & Verifies $P(\alpha) = 0 \neq P'(\alpha)$ at $\sqrt{2} + \sqrt{3}$ and the cleared finite-$n$ rational dilation identity; general limits are analytical. \\
+\addlinespace[3pt]
+Proposition~\ref{prop:sharpness}(1)--(5) & Symbolic $\mathbb{Q}[x,y]$ positivity, $6$-var lift ring, \& $\mathbb{Q}(\pi) \cong \mathbb{Q}(T)$ derivation & Proves $|\mathcal{G}_f| < x + y$ for $(x+1)^{-1}$,~(H1) and $\mathcal{G}_{f_{\mathrm{DM}}} \ge 0$ for~\eqref{eq:f-DM}, and exact derivation identities on $\mathbb{Q}(\pi)$ symbolically. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{thebibliography}{99}
 
